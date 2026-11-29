@@ -14,7 +14,7 @@ import {
   type Vocab,
   type VocabCategory,
 } from "@/lib/content";
-import { cn } from "@/lib/utils";
+import { cn, normalizeAnswer } from "@/lib/utils";
 
 type Entry = { language: Language; vocab: Vocab };
 
@@ -44,7 +44,7 @@ export default function PhrasebookPage() {
   );
 
   const filtered = useMemo(() => {
-    const needle = query.trim().toLowerCase();
+    const needle = normalizeAnswer(query);
     return allEntries.filter(({ language, vocab }) => {
       if (lang !== "all" && language.code !== lang) return false;
       if (category !== "all" && vocab.category !== category) return false;
@@ -53,10 +53,10 @@ export default function PhrasebookPage() {
       }
       if (!needle) return true;
       return (
-        vocab.target.toLowerCase().includes(needle) ||
-        vocab.english.toLowerCase().includes(needle) ||
-        (vocab.roman ?? "").toLowerCase().includes(needle) ||
-        language.name.toLowerCase().includes(needle)
+        normalizeAnswer(vocab.target).includes(needle) ||
+        normalizeAnswer(vocab.english).includes(needle) ||
+        normalizeAnswer(vocab.roman ?? "").includes(needle) ||
+        normalizeAnswer(language.name).includes(needle)
       );
     });
   }, [allEntries, lang, category, savedOnly, query, progress.favorites]);

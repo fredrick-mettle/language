@@ -99,9 +99,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
   const [progress, setProgress] = useState<Progress>(createEmptyProgress);
   const [hydrated, setHydrated] = useState(false);
   const [user, setUser] = useState<User | null>(null);
-  const [syncState, setSyncState] = useState<SyncState>(
-    cloudEnabled ? "guest" : "guest"
-  );
+  const [syncState, setSyncState] = useState<SyncState>("guest");
   const [syncError, setSyncError] = useState<string | null>(null);
   const [toasts, setToasts] = useState<Toast[]>([]);
   const progressRef = useRef<Progress>(progress);

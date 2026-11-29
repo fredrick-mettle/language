@@ -22,6 +22,19 @@ export type Exercise = {
   solutionTokens?: string[];
 };
 
+function romanVariants(roman: string): string[] {
+  const variants = new Set<string>([roman]);
+  variants.add(roman.normalize("NFD").replace(/[\u0300-\u036f]/g, ""));
+  const swaps: [string, string][] = [
+    ["ō", "ou"], ["ō", "o"], ["ū", "uu"], ["ū", "u"],
+    ["ā", "aa"], ["ā", "a"], ["ē", "ee"], ["ē", "e"], ["ī", "ii"], ["ī", "i"],
+  ];
+  for (const [from, to] of swaps) {
+    if (roman.includes(from)) variants.add(roman.split(from).join(to));
+  }
+  return [...variants];
+}
+
 function uniqBy<T>(items: T[], getKey: (item: T) => string): T[] {
   const seen = new Set<string>();
   return items.filter((item) => {
@@ -153,7 +166,7 @@ export function buildExercises(
         prompt: item.english,
         answer: item.target,
         hint: item.roman ?? item.note,
-        accept: [item.target, ...(item.roman ? [item.roman] : [])],
+        accept: [item.target, ...(item.roman ? romanVariants(item.roman) : [])],
       });
       return;
     }
@@ -207,7 +220,7 @@ export function buildExercises(
       prompt: item.english,
       answer: item.target,
       hint: item.roman ?? item.note,
-      accept: [item.target, ...(item.roman ? [item.roman] : [])],
+      accept: [item.target, ...(item.roman ? romanVariants(item.roman) : [])],
     });
   });
 

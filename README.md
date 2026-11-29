@@ -7,10 +7,10 @@ Built with **Next.js 16**, **React 19**, **Tailwind CSS 4**, optional **Supabase
 ## What's inside
 
 - **36 lessons** across 6 languages, each mixing four exercise types: multiple choice, listening, typing and phrase building.
-- **Real audio** on every word through the browser's Web Speech API, including a slow playback mode.
+- **Real audio** on every word through the browser's Web Speech API, including a slow playback mode and a graceful fallback where a language has no native voice (Twi).
 - **Spaced repetition** — every answer schedules the word into a Leitner-style box (1 day → 2 weeks).
 - **Daily review, quick quizzes and flashcards** with self-rated recall.
-- **Phrasebook** with 240+ phrases, search, category filters, favourites and a "practise saved words" flow.
+- **Phrasebook** with 300+ phrases, search, category filters, favourites and a "practise saved words" flow.
 - **Progress dashboard** — XP, levels, streaks, 7/14-day activity, per-language progress and 8 achievements.
 - **Guest-first** — everything works and persists locally without an account. Sign in (optional) to sync through Supabase.
 - **Dark / light theme**, daily goals, audio preferences, keyboard shortcuts and reduced-motion support.
@@ -85,4 +85,5 @@ npm run dev        # start the dev server
 npm run build      # production build
 npm run start      # serve the production build
 npm run typecheck  # TypeScript check
+npm run validate:content  # verify all 36 lessons, exercises and scheduler rules
 ```

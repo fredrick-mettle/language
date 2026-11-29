@@ -395,16 +395,10 @@ export default function ProfilePage() {
               </span>
               <Switch on={progress.settings.autoplay} />
             </button>
-            <button
-              type="button"
-              onClick={() => updateSettings({ sound: !progress.settings.sound })}
-              className="flex w-full items-center justify-between rounded-xl px-2 py-2 text-left transition hover:bg-surface-2"
-            >
-              <span className="flex items-center gap-2 text-xs font-medium">
-                <Volume2 className="size-3.5 text-faint" /> In-lesson sound
-              </span>
-              <Switch on={progress.settings.sound} />
-            </button>
+            <p className="px-2 text-[10px] leading-relaxed text-faint">
+              Speaker buttons always play when tapped. Autoplay only affects
+              listening questions.
+            </p>
           </div>
         </section>
       </div>

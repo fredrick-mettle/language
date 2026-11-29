@@ -7,6 +7,9 @@ import { ProgressProvider } from "@/components/progress-provider";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL ?? "https://lingua-two-xi.vercel.app"
+  ),
   title: {
     default: "Lingua — learn a language, one small win at a time",
     template: "%s · Lingua",
@@ -25,6 +28,12 @@ export const metadata: Metadata = {
     "flashcards",
     "spaced repetition",
   ],
+  twitter: {
+    card: "summary_large_image",
+    title: "Lingua — the whole world is a conversation",
+    description:
+      "Six languages, thirty-six short lessons, audio pronunciation and smart reviews. Start with one small win today.",
+  },
   openGraph: {
     title: "Lingua — the whole world is a conversation",
     description:

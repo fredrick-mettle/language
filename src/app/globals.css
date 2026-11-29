@@ -16,9 +16,9 @@
   --color-faint: var(--faint);
   --color-brand: var(--brand);
   --color-brand-ink: var(--brand-ink);
-  --color-good: #3ecf9a;
-  --color-bad: #ff6b6b;
-  --color-warn: #f6c453;
+  --color-good: var(--good);
+  --color-bad: var(--bad);
+  --color-warn: var(--warn);
 
   --radius-4xl: 2rem;
   --radius-5xl: 2.75rem;
@@ -36,6 +36,9 @@
   --faint: #6d7080;
   --brand: #d6f45f;
   --brand-ink: #0c0f04;
+  --good: #3ecf9a;
+  --bad: #ff6b6b;
+  --warn: #f6c453;
   color-scheme: dark;
 }
 
@@ -47,10 +50,13 @@ html[data-theme="light"] {
   --line: rgba(18, 20, 26, 0.09);
   --line-strong: rgba(18, 20, 26, 0.18);
   --fg: #15161c;
-  --muted: #666873;
-  --faint: #8b8d97;
-  --brand: #c8e94d;
-  --brand-ink: #101304;
+  --muted: #5f616b;
+  --faint: #787a84;
+  --brand: #5f8000;
+  --brand-ink: #fbffe9;
+  --good: #0d7f58;
+  --bad: #cf2f2f;
+  --warn: #a46500;
   color-scheme: light;
 }
 

@@ -39,8 +39,9 @@ export function normalizeAnswer(value: string): string {
     .toLowerCase()
     .replace(/[ɛ]/g, "e")
     .replace(/[ɔ]/g, "o")
-    .replace(/[’‘`]/g, "'")
-    .replace(/[.!?¿¡,;:،؟…«»"()\[\]]/g, " ")
+    .replace(/[’‘`']/g, "")
+    .replace(/[.!?¿¡,;:،؟…«»"()\[\]「」『』【】・。、，！？〜～]/g, " ")
+    .replace(/[-–—]/g, " ")
     .replace(/\s+/g, " ")
     .trim();
 }

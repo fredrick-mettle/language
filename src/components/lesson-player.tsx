@@ -291,6 +291,11 @@ export function LessonPlayer({
         <h1 className="mt-4 font-display text-xl font-semibold tracking-tight sm:text-2xl">
           {current.instruction}
         </h1>
+        {current.kind === "listen" && language.ttsFallback && (
+          <p className="mt-1.5 text-[11px] leading-relaxed text-warn/80">
+            {language.ttsFallback}
+          </p>
+        )}
 
         <div className="mt-6 flex-1">
           {(current.kind === "choice" || current.kind === "listen") &&
