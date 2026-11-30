@@ -4,7 +4,7 @@ A calm, audio-rich language-learning web app. Thirteen courses — Spanish, Fren
 
 Live at **[lingua-two-xi.vercel.app](https://lingua-two-xi.vercel.app)**.
 
-Built with **Next.js 16**, **React 19**, **Tailwind CSS 4**, optional **Supabase** accounts/cloud sync, and deployed on **Vercel**.
+Built with **Next.js 16**, **React 19**, **Tailwind CSS 4**, optional **Supabase** accounts/cloud sync, and deployed on **Vercel**. A native **iOS + Android** app lives in [`mobile/`](mobile/README.md), built with Expo and sharing the same curriculum, exercise engine and progress model.
 
 ## What's inside
 
@@ -35,6 +35,23 @@ cp .env.example .env.local
 ```
 
 Fill in the two `NEXT_PUBLIC_SUPABASE_*` values from your Supabase project (Project settings → API). Then apply the schema below.
+
+## Run the mobile app
+
+The Expo app reuses the web's content and progress logic and adds native audio and on-device storage.
+
+```bash
+cd mobile
+npm install
+npm start          # scan the QR code with Expo Go
+npm run ios        # iOS simulator (macOS)
+npm run android    # Android emulator or device
+npm run web        # browser preview of the native UI
+```
+
+The root scripts `npm run mobile`, `npm run mobile:web` and `npm run mobile:typecheck` are shortcuts. See [`mobile/README.md`](mobile/README.md) for the architecture, optional Supabase setup and EAS build instructions.
+
+Mobile cloud sync uses the same `public.profiles` table and anon key as the web app, with the learner's session stored in AsyncStorage. To enable it, copy `mobile/.env.example` to `mobile/.env.local` and add the public Supabase URL and anon key. Without those values the app stays fully offline.
 
 ## Supabase setup
 
@@ -70,6 +87,10 @@ src/
     supabase.ts                  optional cloud client
     tts.ts                       Web Speech helper
 supabase/migrations/             SQL schema for cloud sync
+mobile/                          Expo / React Native iOS & Android app
+  app/                           Expo Router screens and tabs
+  src/                           theme, progress store, native speech, shared-core re-exports
+  app.json, eas.json             identifiers, icons, splash, build profiles
 ```
 
 ## Course catalogue
@@ -109,6 +130,7 @@ Every language is a typed object (`src/lib/content/types.ts`) holding metadata, 
 - Audio quality depends on the voices installed on the visitor's device. Spanish, French, German, Italian, Portuguese, Japanese, Korean, Mandarin, Hindi, Arabic and English have broad voice coverage; Swahili is common, while Twi usually falls back and the app tells the learner so.
 - Progress is local-first. Cloud saves are debounced, and signing in merges local + remote snapshots (maximum XP, union of cards/favourites, latest streak).
 - No accounts, analytics or cookies are required to learn.
+- The native app stores progress in AsyncStorage under `lingua.mobile.progress.v1`; the web app uses `localStorage`. Signing in merges those snapshots with the same `mergeProgress` rule, so a learner can move between web, iPhone and Android.
 
 ## Scripts
 
@@ -119,4 +141,7 @@ npm run start      # serve the production build
 npm run check           # typecheck + content validation
 npm run verify          # check + production build
 npm run validate:content  # verify all 308 lessons, exercises and scheduler rules
+npm run mobile          # Expo dev server
+npm run mobile:web      # Expo web preview
+npm run mobile:typecheck
 ```
