@@ -71,6 +71,8 @@ export type Language = {
    * a definition rather than a translation into another language.
    */
   mode?: "translation" | "vocabulary";
+  /** Optional per-course unit headings (English uses its own word-craft units). */
+  units?: Record<1 | 2 | 3, { title: string; subtitle: string; icon: string }>;
   facts: string[];
   script: ScriptInfo;
   lessons: Lesson[];

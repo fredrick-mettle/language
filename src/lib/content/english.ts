@@ -8,6 +8,11 @@ export const english: Language = {
   flag: "🇬🇧",
   ttsLocale: "en-US",
   mode: "vocabulary",
+  units: {
+    1: { title: "Foundations", subtitle: "Polite requests and everyday phrasing", icon: "🌱" },
+    2: { title: "Word craft", subtitle: "Sharper verbs and vivid adjectives", icon: "✍️" },
+    3: { title: "Fluency", subtitle: "Idioms, connectors and small talk", icon: "💬" },
+  },
   accent: { from: "#6366f1", to: "#06b6d4" },
   tagline: "Sharpen the English you already speak.",
   description:

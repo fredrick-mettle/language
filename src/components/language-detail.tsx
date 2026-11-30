@@ -46,16 +46,14 @@ export function LanguageDetail({ language }: { language: Language }) {
     language.lessons.find((lesson) => !entry?.lessons?.[lesson.id]) ??
     language.lessons[0];
   const units = useMemo(() => {
+    const headings = language.units ?? UNITS;
     return [1, 2, 3].map((unit) => ({
-      meta: UNITS[unit as 1 | 2 | 3],
+      meta: headings[unit as 1 | 2 | 3],
       lessons: language.lessons.filter((lesson) => lesson.unit === unit),
     }));
-  }, [language.lessons]);
+  }, [language.lessons, language.units]);
 
-  const previewItems = language.lessons
-    .flatMap((lesson) => lesson.vocab)
-    .filter((item) => item.category === "essentials")
-    .slice(0, 4);
+  const previewItems = (language.lessons[0]?.vocab ?? []).slice(0, 4);
 
   return (
     <div className="space-y-6">
@@ -88,9 +86,11 @@ export function LanguageDetail({ language }: { language: Language }) {
                 <h1 className="mt-1 font-display text-4xl font-semibold leading-none tracking-tight sm:text-5xl">
                   {language.name}
                 </h1>
-                <p className="mt-2 font-serif text-xl italic text-muted">
-                  {language.nativeName}
-                </p>
+                {language.nativeName !== language.name && (
+                  <p className="mt-2 font-serif text-xl italic text-muted">
+                    {language.nativeName}
+                  </p>
+                )}
               </div>
             </div>
 
