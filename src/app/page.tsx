@@ -16,6 +16,7 @@ import { Logo } from "@/components/logo";
 import { SpeakButton } from "@/components/speak-button";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { languages, levelRange, totalLessons, totalPhrases } from "@/lib/content";
+import { readableAccent } from "@/lib/utils";
 
 const MARQUEE = [
   "hola",
@@ -323,7 +324,7 @@ export default function LandingPage() {
                 <span className="text-faint">{language.speakers}</span>
                 <span
                   className="inline-flex items-center gap-1 font-medium"
-                  style={{ color: language.accent.from }}
+                  style={{ color: readableAccent(language.accent.from) }}
                 >
                   Start <ArrowRight className="size-3.5 transition group-hover:translate-x-0.5" />
                 </span>

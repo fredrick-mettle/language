@@ -1,5 +1,5 @@
 import type { Language } from "@/lib/content";
-import { cn } from "@/lib/utils";
+import { cn, readableAccent } from "@/lib/utils";
 
 const sizes = {
   sm: "size-9 rounded-xl text-sm",
@@ -49,9 +49,9 @@ export function LanguagePill({
         className
       )}
       style={{
-        borderColor: `${language.accent.to}44`,
-        backgroundColor: `${language.accent.to}14`,
-        color: language.accent.from,
+        borderColor: `color-mix(in srgb, ${language.accent.to} 30%, transparent)`,
+        backgroundColor: `color-mix(in srgb, ${language.accent.to} 12%, transparent)`,
+        color: readableAccent(language.accent.from),
       }}
     >
       <span

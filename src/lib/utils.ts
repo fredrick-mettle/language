@@ -2,6 +2,11 @@ export function cn(...classes: Array<string | false | null | undefined>) {
   return classes.filter(Boolean).join(" ");
 }
 
+/** Keeps language accent colours readable on both the dark and light themes. */
+export function readableAccent(hex: string) {
+  return `color-mix(in srgb, ${hex} 55%, var(--fg))`;
+}
+
 export function todayKey(date = new Date()): string {
   const year = date.getFullYear();
   const month = String(date.getMonth() + 1).padStart(2, "0");

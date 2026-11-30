@@ -30,7 +30,7 @@ import {
   type Language,
 } from "@/lib/content";
 import { languageStats } from "@/lib/progress";
-import { cn } from "@/lib/utils";
+import { cn, readableAccent } from "@/lib/utils";
 
 type Tab = "lessons" | "script" | "culture";
 
@@ -391,7 +391,7 @@ export function LanguageDetail({ language }: { language: Language }) {
                 <div className="flex items-start justify-between">
                   <p
                     className="font-display text-4xl font-medium leading-none"
-                    style={{ color: language.accent.from }}
+                    style={{ color: readableAccent(language.accent.from) }}
                   >
                     {char.char}
                   </p>
@@ -429,7 +429,7 @@ export function LanguageDetail({ language }: { language: Language }) {
                     className="grid size-7 shrink-0 place-items-center rounded-full text-[11px] font-semibold"
                     style={{
                       background: `${language.accent.to}18`,
-                      color: language.accent.from,
+                      color: readableAccent(language.accent.from),
                     }}
                   >
                     {String(index + 1).padStart(2, "0")}

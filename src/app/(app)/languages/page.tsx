@@ -8,7 +8,7 @@ import { ProgressBar } from "@/components/progress-ring";
 import { useProgress } from "@/components/progress-provider";
 import { languages, levelRange } from "@/lib/content";
 import { languageStats } from "@/lib/progress";
-import { cn } from "@/lib/utils";
+import { cn, readableAccent } from "@/lib/utils";
 
 const FILTERS = ["All", "Easy", "Moderate", "Challenging"] as const;
 
@@ -135,7 +135,7 @@ export default function LanguagesPage() {
                 </span>
                 <span
                   className="inline-flex items-center gap-1 text-xs font-medium"
-                  style={{ color: language.accent.from }}
+                  style={{ color: readableAccent(language.accent.from) }}
                 >
                   {started ? "Continue" : "Explore"}
                   <ArrowRight className="size-3.5 transition group-hover:translate-x-0.5" />
