@@ -4,6 +4,7 @@ import {
   Check,
   Cloud,
   CloudOff,
+  Download,
   Flame,
   LogIn,
   LogOut,
@@ -45,8 +46,30 @@ export default function ProfilePage() {
   } = useProgress();
   const [authOpen, setAuthOpen] = useState(false);
   const [confirmReset, setConfirmReset] = useState(false);
+
+  function exportData() {
+    const payload = {
+      exportedAt: new Date().toISOString(),
+      account: user?.email ?? null,
+      progress,
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], {
+      type: "application/json",
+    });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `lingua-${todayKey()}.json`;
+    link.click();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
   const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
+  useEffect(() => {
+    setMounted(true);
+    if (new URLSearchParams(window.location.search).get("account") === "1") {
+      setAuthOpen(true);
+    }
+  }, []);
 
   const stats = totalStats(progress);
   const level = levelInfo(progress.xp);
@@ -462,17 +485,27 @@ export default function ProfilePage() {
         <div>
           <p className="text-sm font-semibold">Start over</p>
           <p className="mt-1 max-w-md text-xs leading-relaxed text-muted">
-            Clears lessons, XP, streak, saved words and achievements on this
-            device. Your account (if any) is kept.
+            Clears lessons, XP, streak, saved words and achievements. If you are
+            signed in, the cleared state syncs to your account. You can export a
+            copy of your data first.
           </p>
         </div>
-        <button
-          type="button"
-          onClick={() => setConfirmReset(true)}
-          className="btn h-9 shrink-0 border border-bad/30 px-4 text-xs text-bad hover:bg-bad/10"
-        >
-          <RotateCcw className="size-3.5" /> Reset progress
-        </button>
+        <div className="flex shrink-0 flex-wrap gap-2">
+          <button
+            type="button"
+            onClick={exportData}
+            className="btn h-9 border border-line px-4 text-xs text-muted hover:text-fg"
+          >
+            <Download className="size-3.5" /> Export data
+          </button>
+          <button
+            type="button"
+            onClick={() => setConfirmReset(true)}
+            className="btn h-9 border border-bad/30 px-4 text-xs text-bad hover:bg-bad/10"
+          >
+            <RotateCcw className="size-3.5" /> Reset progress
+          </button>
+        </div>
       </section>
 
       <div className="flex items-center justify-center gap-2 pb-2 text-[10px] text-faint">

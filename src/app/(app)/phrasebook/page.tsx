@@ -124,7 +124,7 @@ export default function PhrasebookPage() {
             Your words, all in one place.
           </h1>
           <p className="mt-2 text-sm leading-relaxed text-muted">
-            {allEntries.length} phrases across {languages.length} languages.
+            {allEntries.length.toLocaleString()} phrases across {languages.length} languages.
             Search, listen, star the ones you love — then practise your saved
             list.
           </p>

@@ -1,6 +1,6 @@
 "use client";
 
-import { CloudOff, Loader2, LogOut, Mail, ShieldCheck, X } from "lucide-react";
+import { CloudOff, KeyRound, Loader2, LogOut, Mail, ShieldCheck, X } from "lucide-react";
 import { useEffect, useState, type FormEvent } from "react";
 import { useProgress } from "@/components/progress-provider";
 import { cloudEnabled, supabase } from "@/lib/supabase";
@@ -14,9 +14,12 @@ export function AuthDialog({
   onClose: () => void;
 }) {
   const { user, signOut, setName, syncState, syncError } = useProgress();
-  const [mode, setMode] = useState<"signin" | "signup">("signin");
+  const [mode, setMode] = useState<"signin" | "signup" | "reset">("signin");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [newPassword, setNewPassword] = useState("");
+  const [pwBusy, setPwBusy] = useState(false);
+  const [pwNotice, setPwNotice] = useState<string | null>(null);
   const [name, setNameInput] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -47,7 +50,17 @@ export function AuthDialog({
     setError(null);
     setNotice(null);
     try {
-      if (mode === "signup") {
+      if (mode === "reset") {
+        const { error: resetError } = await supabase.auth.resetPasswordForEmail(
+          email.trim(),
+          { redirectTo: `${window.location.origin}/profile?account=1` }
+        );
+        if (resetError) throw resetError;
+        setNotice(
+          "If that email has an account, a reset link is on its way. Open it, then set a new password from your account panel."
+        );
+        setMode("signin");
+      } else if (mode === "signup") {
         const { data, error: signUpError } = await supabase.auth.signUp({
           email: email.trim(),
           password,
@@ -135,6 +148,58 @@ export function AuthDialog({
                 {syncError}
               </p>
             )}
+            {pwNotice && (
+              <p className="mt-3 rounded-xl border border-good/25 bg-good/10 px-3 py-2 text-xs text-good">
+                {pwNotice}
+              </p>
+            )}
+            <details className="mt-4 rounded-2xl border border-line bg-surface-2/50 p-3">
+              <summary className="flex cursor-pointer items-center gap-2 text-xs font-medium text-muted">
+                <KeyRound className="size-3.5" /> Change password
+              </summary>
+              <form
+                className="mt-3 space-y-2"
+                onSubmit={async (event) => {
+                  event.preventDefault();
+                  if (!supabase) return;
+                  setPwBusy(true);
+                  setPwNotice(null);
+                  const { error: pwError } = await supabase.auth.updateUser({
+                    password: newPassword,
+                  });
+                  setPwBusy(false);
+                  if (pwError) {
+                    setPwNotice(pwError.message);
+                    return;
+                  }
+                  setNewPassword("");
+                  setPwNotice("Password updated.");
+                }}
+              >
+                <label htmlFor="new-password" className="label">
+                  New password
+                </label>
+                <input
+                  id="new-password"
+                  type="password"
+                  required
+                  minLength={6}
+                  value={newPassword}
+                  onChange={(event) => setNewPassword(event.target.value)}
+                  className="input"
+                  placeholder="At least 6 characters"
+                  autoComplete="new-password"
+                />
+                <button
+                  type="submit"
+                  disabled={pwBusy}
+                  className="btn btn-ghost h-9 w-full text-xs"
+                >
+                  {pwBusy && <Loader2 className="size-3.5 animate-spin" />}
+                  Update password
+                </button>
+              </form>
+            </details>
             <button
               type="button"
               onClick={async () => {
@@ -152,12 +217,18 @@ export function AuthDialog({
               <ShieldCheck className="size-5" />
             </span>
             <h2 className="mt-4 font-display text-2xl font-semibold tracking-tight">
-              {mode === "signin" ? "Welcome back" : "Save your progress"}
+              {mode === "signin"
+                ? "Welcome back"
+                : mode === "signup"
+                  ? "Save your progress"
+                  : "Reset your password"}
             </h2>
             <p className="mt-1.5 text-sm text-muted">
               {mode === "signin"
                 ? "Sign in to keep your streak and vocabulary in sync."
-                : "Create a free account and pick up on any device."}
+                : mode === "signup"
+                  ? "Create a free account and pick up on any device."
+                  : "Enter your email and we will send a reset link."}
             </p>
 
             {!cloudEnabled && (
@@ -202,7 +273,7 @@ export function AuthDialog({
                   autoComplete="email"
                 />
               </div>
-              <div>
+              {mode !== "reset" && <div>
                 <label htmlFor="auth-password" className="label">
                   Password
                 </label>
@@ -217,7 +288,7 @@ export function AuthDialog({
                   placeholder="At least 6 characters"
                   autoComplete={mode === "signup" ? "new-password" : "current-password"}
                 />
-              </div>
+              </div>}
 
               {error && (
                 <p className="rounded-xl border border-bad/25 bg-bad/10 px-3 py-2 text-xs text-bad">
@@ -236,7 +307,11 @@ export function AuthDialog({
                 className="btn btn-primary w-full"
               >
                 {busy && <Loader2 className="size-4 animate-spin" />}
-                {mode === "signin" ? "Sign in" : "Create account"}
+                {mode === "signin"
+                  ? "Sign in"
+                  : mode === "signup"
+                    ? "Create account"
+                    : "Send reset link"}
               </button>
             </form>
 
@@ -252,11 +327,25 @@ export function AuthDialog({
               >
                 {mode === "signin"
                   ? "New here? Create an account"
-                  : "Already have an account? Sign in"}
+                  : "Back to sign in"}
               </button>
-              <span className="inline-flex items-center gap-1.5 text-faint">
-                <Mail className="size-3.5" /> Email & password
-              </span>
+              {mode === "signin" ? (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMode("reset");
+                    setError(null);
+                    setNotice(null);
+                  }}
+                  className="link-quiet"
+                >
+                  Forgot password?
+                </button>
+              ) : (
+                <span className="inline-flex items-center gap-1.5 text-faint">
+                  <Mail className="size-3.5" /> Email & password
+                </span>
+              )}
             </div>
 
             <button

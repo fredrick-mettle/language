@@ -259,7 +259,7 @@ export default function LandingPage() {
           {[
             { value: String(languages.length), label: "languages, curated" },
             { value: String(totalLessons), label: "bite-size lessons" },
-            { value: `${totalPhrases}+`, label: "words & phrases" },
+            { value: totalPhrases.toLocaleString(), label: "words & phrases" },
             { value: "100%", label: "free, no ads" },
           ].map((stat) => (
             <div key={stat.label} className="border-l border-line pl-5">
@@ -617,6 +617,14 @@ export default function LandingPage() {
               <p className="flex items-center gap-1.5 text-muted">
                 <Volume2 className="size-3.5" /> Audio by your browser
               </p>
+              <div className="flex gap-3 pt-1">
+                <Link href="/privacy" className="text-muted hover:text-fg">
+                  Privacy
+                </Link>
+                <Link href="/terms" className="text-muted hover:text-fg">
+                  Terms
+                </Link>
+              </div>
             </div>
           </div>
         </div>

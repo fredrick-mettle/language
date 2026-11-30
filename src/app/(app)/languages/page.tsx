@@ -39,8 +39,8 @@ export default function LanguagesPage() {
         </h1>
         <p className="mt-2 text-sm leading-relaxed text-muted">
           World languages taught from English, plus a word-power course for
-          English itself. The twelve world languages are full A1–C2 paths of 18
-          short lessons; English word power adds 15 lessons from A2 up. Real
+          English itself. The twelve world languages are full A1–C2 paths of 24
+          short lessons; English word power adds 20 lessons from A2 up. Real
           pronunciation and a phrasebook on every course.
           Go deep on one, or wander between them — your progress is kept separately.
         </p>

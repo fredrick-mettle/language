@@ -12,6 +12,7 @@ import { spanish } from "./spanish";
 import { swahili } from "./swahili";
 import { twi } from "./twi";
 import type { CEFR, Language, Lesson, Vocab } from "./types";
+import { lessonLevel } from "./types";
 import { buildAdvancedLessons, type AdvancedPack } from "./curriculum";
 import { arabicAdvanced } from "./advanced/arabic";
 import { englishAdvanced } from "./advanced/english";
@@ -50,7 +51,10 @@ function buildCourse(
     const level = baseLevels[index] ?? baseLevels[baseLevels.length - 1];
     return { ...lesson, level, unit: unitFor(level) };
   });
-  return { ...base, lessons: [...core, ...buildAdvancedLessons(pack)] };
+  const lessons = [...core, ...buildAdvancedLessons(pack)].sort(
+    (a, b) => unitFor(lessonLevel(a)) - unitFor(lessonLevel(b))
+  );
+  return { ...base, lessons };
 }
 
 export const languages: Language[] = [

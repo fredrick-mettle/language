@@ -8,7 +8,9 @@
     "start": "next start",
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
-    "validate:content": "tsx scripts/validate-content.ts"
+    "validate:content": "tsx scripts/validate-content.ts",
+    "check": "npm run typecheck && npm run validate:content",
+    "verify": "npm run check && npm run build"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.2.8",

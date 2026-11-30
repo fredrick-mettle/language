@@ -4,6 +4,7 @@ import "@fontsource/instrument-serif/400.css";
 import "@fontsource/instrument-serif/400-italic.css";
 import type { Metadata, Viewport } from "next";
 import { ProgressProvider } from "@/components/progress-provider";
+import { totalLessons, totalPhrases } from "@/lib/content";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -14,9 +15,16 @@ export const metadata: Metadata = {
     default: "Lingua — learn a language, one small win at a time",
     template: "%s · Lingua",
   },
-  description:
-    "Learn Spanish, French, German, Italian, Portuguese, Japanese, Korean, Mandarin, Hindi, Arabic, Swahili and Twi through short, audio-rich lessons, plus an English word-power course. Free, no sign-up required.",
+  description: `Learn thirteen languages through ${totalLessons} audio-rich lessons and ${totalPhrases.toLocaleString()} words and phrases, from A1 beginner to C2 mastery. Free, no sign-up required.`,
   applicationName: "Lingua",
+  icons: {
+    icon: [
+      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/icon-512.png", sizes: "512x512", type: "image/png" },
+    ],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
+  },
   keywords: [
     "language learning",
     "learn Spanish",
@@ -37,13 +45,12 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Lingua — the whole world is a conversation",
-    description:
-      "Thirteen languages, seventy-eight short lessons, audio pronunciation and smart reviews. Start with one small win today.",
+    description: `Thirteen languages, ${totalLessons} lessons from A1 to C2, audio pronunciation and smart reviews. Start with one small win today.`,
   },
+  robots: { index: true, follow: true },
   openGraph: {
     title: "Lingua — the whole world is a conversation",
-    description:
-      "Thirteen languages, seventy-eight short lessons, audio pronunciation and smart reviews. Start with one small win today.",
+    description: `Thirteen languages, ${totalLessons} lessons from A1 to C2, audio pronunciation and smart reviews. Start with one small win today.`,
     type: "website",
     siteName: "Lingua",
   },

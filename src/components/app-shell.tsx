@@ -42,6 +42,12 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   return (
     <div className="min-h-dvh">
+      <a
+        href="#main"
+        className="sr-only z-[100] rounded-full bg-brand px-4 py-2 text-sm font-semibold text-brand-ink focus:not-sr-only focus:fixed focus:left-4 focus:top-3"
+      >
+        Skip to content
+      </a>
       {/* Desktop sidebar */}
       <aside className="fixed inset-y-0 left-0 z-40 hidden w-[264px] flex-col border-r border-line bg-surface/40 px-5 py-6 backdrop-blur-xl lg:flex">
         <Logo />
@@ -195,9 +201,21 @@ export function AppShell({ children }: { children: ReactNode }) {
         </div>
       </header>
 
-      <main className="lg:pl-[264px]">
+      <main id="main" className="lg:pl-[264px]">
         <div className="mx-auto w-full max-w-6xl px-4 pb-28 pt-6 sm:px-6 lg:px-10 lg:pb-16 lg:pt-10">
           {children}
+          <footer className="mt-10 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-line pt-4 text-[11px] text-faint">
+            <span>© {new Date().getFullYear()} Lingua</span>
+            <Link href="/privacy" className="transition hover:text-fg">
+              Privacy
+            </Link>
+            <Link href="/terms" className="transition hover:text-fg">
+              Terms
+            </Link>
+            <Link href="/api/health" className="transition hover:text-fg">
+              Status
+            </Link>
+          </footer>
         </div>
       </main>
 

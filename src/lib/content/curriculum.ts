@@ -170,6 +170,79 @@ export const ADVANCED_CURRICULUM: CurriculumLesson[] = [
       body: "At C2 the win is precision: 'subtle' instead of 'a little', 'untenable' instead of 'not possible', 'meticulous' instead of 'very careful'. Choose the single word that carries the judgement.",
     },
   },
+
+  {
+    id: "time",
+    level: "A1",
+    title: "Time and days",
+    description: "Say when things happen: today, tomorrow, later this week.",
+    icon: "⏰",
+    category: "essentials",
+    tip: {
+      title: "Anchor every plan",
+      body: "Time words turn isolated nouns into usable plans. Learn today, tomorrow and later as a set, then attach them to a verb you already know: 'tomorrow I go', 'later I call'.",
+    },
+  },
+  {
+    id: "shopping",
+    level: "A2",
+    title: "At the market",
+    description: "Ask prices, compare options and pay without switching to English.",
+    icon: "🛍️",
+    category: "essentials",
+    tip: {
+      title: "Price, compare, pay",
+      body: "Shopping follows a script: ask the price, react to it, ask for a cheaper option, then choose how to pay. Rehearse the whole exchange once and every market becomes manageable.",
+    },
+  },
+  {
+    id: "arrangements",
+    level: "B1",
+    title: "Making arrangements",
+    description: "Agree a time, warn about delays and move a plan gracefully.",
+    icon: "📅",
+    category: "verbs",
+    tip: {
+      title: "Confirm, then protect",
+      body: "A good arrangement has two halves: confirm the plan ('see you at six') and protect it ('if I'm late, I'll message'). Learn both halves so a small delay does not become a cancelled plan.",
+    },
+  },
+  {
+    id: "problems",
+    level: "B2",
+    title: "Solving problems",
+    description: "Explain what broke, ask for a fix and follow up politely.",
+    icon: "🛠️",
+    category: "connectors",
+    tip: {
+      title: "Fact, request, timeline",
+      body: "Complaints work best as three calm moves: state the fact, make a specific request, give a timeline. 'It isn't working — could you check it? I'll follow up tomorrow.'",
+    },
+  },
+  {
+    id: "meetings",
+    level: "C1",
+    title: "Meetings that move",
+    description: "Steer a meeting: revisit, add, agree, park and close with actions.",
+    icon: "📊",
+    category: "connectors",
+    tip: {
+      title: "Park it, don't fight it",
+      body: "Strong facilitators protect the agenda: 'Let's park that for now' keeps a useful tangent without derailing the meeting. Always close with owners and next steps.",
+    },
+  },
+  {
+    id: "speaking",
+    level: "C2",
+    title: "Public speaking",
+    description: "Open, signpost, concede and close a talk with poise.",
+    icon: "🎙️",
+    category: "connectors",
+    tip: {
+      title: "Signpost the journey",
+      body: "Audiences relax when they know where they are: 'Let me begin with…', 'This brings me to…', 'To conclude…'. Signposting is not filler — it is the map.",
+    },
+  },
 ];
 
 /** Build the advanced lessons for one language from its compact pack. */

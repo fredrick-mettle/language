@@ -29,8 +29,8 @@ function ok(condition: unknown, message: string) {
 }
 
 ok(languages.length === 13, "expected thirteen languages");
-ok(totalLessons === 231, "expected 231 lessons");
-ok(totalPhrases === 1573, "expected 1573 words and phrases");
+ok(totalLessons === 308, "expected 308 lessons");
+ok(totalPhrases === 2035, "expected 2035 words and phrases");
 ok(new Set(languages.map((language) => language.code)).size === 13, "unique language codes");
 for (const code of ["es", "fr", "de", "it", "pt", "ja", "ko", "zh", "hi", "ar", "sw", "tw", "en"]) {
   ok(languages.some((language) => language.code === code), `course missing: ${code}`);
@@ -38,7 +38,7 @@ for (const code of ["es", "fr", "de", "it", "pt", "ja", "ko", "zh", "hi", "ar", 
 
 for (const language of languages) {
   ok(
-    language.lessons.length === (language.code === "en" ? 15 : 18),
+    language.lessons.length === (language.code === "en" ? 20 : 24),
     `${language.code}: full A1–C2 path`
   );
   ok(language.script.chars.length >= 8, `${language.code}: script guide`);
@@ -64,8 +64,8 @@ for (const language of languages) {
   for (const level of levels) {
     const count = language.lessons.filter((lesson) => lesson.level === level).length;
     ok(
-      language.code === "en" && level === "A1" ? count === 0 : count === 3,
-      `${language.code}: three ${level} lessons`
+      language.code === "en" && level === "A1" ? count === 0 : count === 4,
+      `${language.code}: four ${level} lessons`
     );
   }
 
