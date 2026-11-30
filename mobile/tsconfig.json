@@ -1,0 +1,20 @@
+{
+  "extends": "expo/tsconfig.base",
+  "compilerOptions": {
+    "strict": true,
+    "paths": {
+      "@/*": [
+        "./*"
+      ]
+    }
+  },
+  "include": [
+    "**/*.ts",
+    "**/*.tsx",
+    "../src/lib/content/**/*.ts",
+    "../src/lib/exercises.ts",
+    "../src/lib/progress.ts",
+    "../src/lib/study.ts",
+    "../src/lib/utils.ts"
+  ]
+}

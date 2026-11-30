@@ -1,0 +1,51 @@
+{
+  "expo": {
+    "name": "Lingua",
+    "slug": "lingua",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/icon.png",
+    "scheme": "lingua",
+    "userInterfaceStyle": "automatic",
+    "description": "Learn 13 languages with short, offline-friendly lessons, native audio and spaced repetition.",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.fredrickmettle.lingua",
+      "buildNumber": "1",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "package": "com.fredrickmettle.lingua",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/images/adaptive-icon.png",
+        "backgroundColor": "#0a0b0f"
+      },
+      "edgeToEdgeEnabled": true,
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single",
+      "favicon": "./assets/images/favicon.png",
+      "name": "Lingua",
+      "shortName": "Lingua",
+      "themeColor": "#0a0b0f",
+      "backgroundColor": "#0a0b0f"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/images/splash-icon.png",
+          "imageWidth": 180,
+          "resizeMode": "contain",
+          "backgroundColor": "#0a0b0f"
+        }
+      ]
+    ]
+  }
+}
