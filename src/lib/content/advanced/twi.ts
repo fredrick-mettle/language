@@ -51,7 +51,7 @@ export const twiAdvanced: AdvancedPack = {
   ],
   debate: [
     ["Mete wo ase.", "I take your point."],
-    ["Nea ɛka ho…", "On the other hand…"],
+    ["Ɛfa bi so…", "On the other hand…"],
     ["Adanseɛ kyerɛ sɛ…", "The evidence suggests that…"],
     ["Mesusu sɛ…", "I'd argue that…"],
     ["Ɛgyina ɛno so.", "It depends."],
@@ -60,8 +60,8 @@ export const twiAdvanced: AdvancedPack = {
   register: [
     ["Sɛ woyɛ me adom a…", "I would be grateful if…"],
     ["Mepa wo kyɛw, wobɛtumi…?", "Could you possibly…?"],
-    ["Me gye di sɛ…", "I'm afraid that…"],
-    ["Ɛbɛyɛ yie sɛ…", "Would it be possible…?"],
+    ["Mesuro sɛ…", "I'm afraid that…"],
+    ["Ɛbɛtumi ayɛ sɛ…", "Would it be possible…?"],
     ["Medaase kɛseɛ.", "Many thanks."],
     ["Mɛtwɛn wo mmuaeɛ.", "I look forward to your reply."],
   ],
@@ -76,7 +76,7 @@ export const twiAdvanced: AdvancedPack = {
   rhetoric: [
     ["Ma menka yiye.", "Let me be clear."],
     ["Nokwasɛm ne sɛ…", "The fact of the matter is…"],
-    ["Wei yɛ mmrɛ kɛseɛ.", "That's an oversimplification."],
+    ["Woyɛ asɛm no mmerɛw dodo.", "That's an oversimplification."],
     ["Nea ɛho hia kyɛn biara ne…", "What matters most is…"],
     ["Ɛbɛyɛ nkwaseasɛm sɛ…", "It would be naive to…"],
     ["Mennka sɛ…", "I'm not suggesting that…"],
@@ -92,7 +92,7 @@ export const twiAdvanced: AdvancedPack = {
   precision: [
     ["a ɔhwɛ nneɛma yiye", "meticulous"],
     ["a ɛyɛ den sɛ wɔbɛte ase", "ambiguous"],
-    ["a ɛntumi ntena", "untenable"],
+    ["a wɔntumi nkɔ so", "untenable"],
     ["a ɛkanyan", "compelling"],
     ["a ɛyɛ kakra", "subtle"],
     ["a ɛyɛ pefee", "unequivocal"],
