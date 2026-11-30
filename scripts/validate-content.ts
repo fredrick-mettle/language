@@ -29,15 +29,18 @@ function ok(condition: unknown, message: string) {
 }
 
 ok(languages.length === 13, "expected thirteen languages");
-ok(totalLessons === 78, "expected 78 lessons");
-ok(totalPhrases === 655, "expected 655 words and phrases");
+ok(totalLessons === 231, "expected 231 lessons");
+ok(totalPhrases === 1573, "expected 1573 words and phrases");
 ok(new Set(languages.map((language) => language.code)).size === 13, "unique language codes");
 for (const code of ["es", "fr", "de", "it", "pt", "ja", "ko", "zh", "hi", "ar", "sw", "tw", "en"]) {
   ok(languages.some((language) => language.code === code), `course missing: ${code}`);
 }
 
 for (const language of languages) {
-  ok(language.lessons.length === 6, `${language.code}: six lessons`);
+  ok(
+    language.lessons.length === (language.code === "en" ? 15 : 18),
+    `${language.code}: full A1–C2 path`
+  );
   ok(language.script.chars.length >= 8, `${language.code}: script guide`);
   ok(language.facts.length >= 3, `${language.code}: cultural facts`);
   ok(language.tagline.length > 10, `${language.code}: tagline`);
@@ -55,10 +58,21 @@ for (const language of languages) {
     new Set(vocab.map((item) => normalizeAnswer(item.english))).size === vocab.length,
     `${language.code}: unique glosses`
   );
-  ok(vocab.length >= 40, `${language.code}: at least 40 words`);
+  ok(vocab.length >= 100, `${language.code}: at least 100 words`);
+
+  const levels = ["A1", "A2", "B1", "B2", "C1", "C2"] as const;
+  for (const level of levels) {
+    const count = language.lessons.filter((lesson) => lesson.level === level).length;
+    ok(
+      language.code === "en" && level === "A1" ? count === 0 : count === 3,
+      `${language.code}: three ${level} lessons`
+    );
+  }
 
   for (const lesson of language.lessons) {
-    ok(lesson.vocab.length >= 7, `${language.code}/${lesson.id}: enough words`);
+    ok(lesson.vocab.length >= 6, `${language.code}/${lesson.id}: enough words`);
+    ok(Boolean(lesson.level), `${language.code}/${lesson.id}: level assigned`);
+    ok(lesson.unit >= 1 && lesson.unit <= 6, `${language.code}/${lesson.id}: unit in range`);
     const exercises = buildLessonExercises(language, lesson);
     ok(
       exercises.length === lesson.vocab.length,

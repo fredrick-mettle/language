@@ -21,7 +21,7 @@ import {
   totalStats,
   xpToday,
 } from "@/lib/progress";
-import { getLanguage, getLesson, languages } from "@/lib/content";
+import { getLanguage, getLesson, languages, LEVELS, lessonLevel } from "@/lib/content";
 import {
   addDays,
   cn,
@@ -121,7 +121,8 @@ export default function LearnPage() {
                   {suggestedLesson.title}
                 </h2>
                 <p className="mt-1.5 text-sm text-muted">
-                  {continueLanguage.name} · Unit {suggestedLesson.unit} ·{" "}
+                  {continueLanguage.name} ·{" "}
+                  {LEVELS[lessonLevel(suggestedLesson)].code} ·{" "}
                   {suggestedLesson.description}
                 </p>
               </div>

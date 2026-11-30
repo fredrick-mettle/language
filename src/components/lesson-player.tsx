@@ -25,6 +25,7 @@ import { ProgressRing } from "@/components/progress-ring";
 import { useProgress } from "@/components/progress-provider";
 import { SpeakButton } from "@/components/speak-button";
 import type { Language, Lesson, Vocab } from "@/lib/content";
+import { LEVELS, lessonLevel } from "@/lib/content";
 import {
   buildLessonExercises,
   isAnswerCorrect,
@@ -285,7 +286,8 @@ export function LessonPlayer({
           </span>
           <span className="inline-flex items-center gap-1.5 text-[11px] text-faint">
             <LanguageMark language={language} size="sm" className="!size-5 !rounded-md !text-[9px]" />
-            {language.name} · Lesson {lessonPosition}
+            {language.name} · Lesson {lessonPosition} ·{" "}
+            {LEVELS[lessonLevel(lesson)].code}
           </span>
         </div>
 

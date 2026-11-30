@@ -8,13 +8,13 @@ Built with **Next.js 16**, **React 19**, **Tailwind CSS 4**, optional **Supabase
 
 ## What's inside
 
-- **78 lessons** across 13 courses, each mixing four exercise types: multiple choice, listening, typing and phrase building.
-- **655 words and phrases** in total, from first hellos to numbers, food, travel and family.
+- **231 lessons** across 13 courses on a full **CEFR A1 → C2** path (English word power starts at A2): three lessons at every level, each mixing four exercise types — multiple choice, listening, typing and phrase building.
+- **1,573 words and phrases** in total, from first hellos and numbers to negotiation, formal register and rhetoric.
 - **English word power** — because English is the app's home language, its course teaches precise verbs, vivid adjectives, idioms, connectors and small talk through plain-English definitions instead of translations.
 - **Real audio** on every word through the browser's Web Speech API, including a slow playback mode and a graceful fallback where a language has no native voice (Twi).
 - **Spaced repetition** — every answer schedules the word into a Leitner-style box (1 day → 2 weeks).
 - **Daily review, quick quizzes and flashcards** with self-rated recall.
-- **Phrasebook** with all 655 phrases, search across every language, category filters, favourites and a "practise saved words" flow.
+- **Phrasebook** with all 1,573 phrases, search across every language, category filters, favourites and a "practise saved words" flow.
 - **Progress dashboard** — XP, levels, streaks, 7/14-day activity, per-language progress and 8 achievements.
 - **Guest-first** — everything works and persists locally without an account. Sign in (optional) to sync through Supabase.
 - **Dark / light theme**, daily goals, audio preferences, keyboard shortcuts and reduced-motion support.
@@ -74,25 +74,25 @@ supabase/migrations/             SQL schema for cloud sync
 
 ## Course catalogue
 
-| Course | Code | Lessons | Words | Level |
+| Course | Code | Lessons | Words | Path |
 | --- | --- | ---: | ---: | --- |
-| Spanish | `es` | 6 | 52 | Easy |
-| French | `fr` | 6 | 52 | Easy |
-| German | `de` | 6 | 50 | Moderate |
-| Italian | `it` | 6 | 50 | Easy |
-| Portuguese (Brazilian) | `pt` | 6 | 50 | Easy |
-| Japanese | `ja` | 6 | 52 | Challenging |
-| Korean | `ko` | 6 | 50 | Moderate |
-| Mandarin Chinese | `zh` | 6 | 50 | Challenging |
-| Hindi | `hi` | 6 | 50 | Moderate |
-| Arabic | `ar` | 6 | 51 | Challenging |
-| Swahili | `sw` | 6 | 51 | Moderate |
-| Twi | `tw` | 6 | 49 | Moderate |
-| English (word power) | `en` | 6 | 48 | Moderate |
+| Spanish | `es` | 18 | 124 | A1–C2 |
+| French | `fr` | 18 | 124 | A1–C2 |
+| German | `de` | 18 | 122 | A1–C2 |
+| Italian | `it` | 18 | 122 | A1–C2 |
+| Portuguese (Brazilian) | `pt` | 18 | 122 | A1–C2 |
+| Japanese | `ja` | 18 | 124 | A1–C2 |
+| Korean | `ko` | 18 | 122 | A1–C2 |
+| Mandarin Chinese | `zh` | 18 | 122 | A1–C2 |
+| Hindi | `hi` | 18 | 122 | A1–C2 |
+| Arabic | `ar` | 18 | 123 | A1–C2 |
+| Swahili | `sw` | 18 | 123 | A1–C2 |
+| Twi | `tw` | 18 | 121 | A1–C2 |
+| English (word power) | `en` | 15 | 102 | A2–C2 |
 
 ## Content model
 
-Every language is a typed object (`src/lib/content/types.ts`) holding metadata, a script/alphabet guide, cultural notes and six lessons. Twelve are translation courses (target language → English); English sets `mode: "vocabulary"` so its glosses read as definitions and the exercise prompts adapt. A lesson is a curated list of vocabulary entries with optional romanization and usage notes. Exercises are generated deterministically from that data with a seeded PRNG, so there is no separate exercise-authoring step — add words and the lesson, review queue, phrasebook and quizzes all update.
+Every language is a typed object (`src/lib/content/types.ts`) holding metadata, a script/alphabet guide, cultural notes and a level-tagged lesson path. The six original lessons form the A1/A2 core (A2/B1 for English); twelve shared B1–C2 lessons are built from a compact per-language pack in `src/lib/content/advanced/`, using one curriculum and teaching notes across all courses. A lesson is a curated list of vocabulary entries with optional romanization and usage notes. Exercises are generated deterministically from that data with a seeded PRNG, so there is no separate exercise-authoring step — add words and the lesson, review queue, phrasebook and quizzes all update.
 
 ## Notes
 
@@ -107,5 +107,5 @@ npm run dev        # start the dev server
 npm run build      # production build
 npm run start      # serve the production build
 npm run typecheck  # TypeScript check
-npm run validate:content  # verify all 78 lessons, exercises and scheduler rules
+npm run validate:content  # verify all 231 lessons, exercises and scheduler rules
 ```

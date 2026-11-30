@@ -23,7 +23,10 @@ import { useProgress } from "@/components/progress-provider";
 import { SpeakButton } from "@/components/speak-button";
 import {
   CATEGORY_META,
-  UNITS,
+  LEVELS,
+  LEVEL_ORDER,
+  levelRange,
+  lessonLevel,
   type Language,
 } from "@/lib/content";
 import { languageStats } from "@/lib/progress";
@@ -45,13 +48,16 @@ export function LanguageDetail({ language }: { language: Language }) {
   const nextLesson =
     language.lessons.find((lesson) => !entry?.lessons?.[lesson.id]) ??
     language.lessons[0];
-  const units = useMemo(() => {
-    const headings = language.units ?? UNITS;
-    return [1, 2, 3].map((unit) => ({
-      meta: headings[unit as 1 | 2 | 3],
-      lessons: language.lessons.filter((lesson) => lesson.unit === unit),
-    }));
-  }, [language.lessons, language.units]);
+  const units = useMemo(
+    () =>
+      LEVEL_ORDER.map((code) => ({
+        meta: LEVELS[code],
+        lessons: language.lessons.filter(
+          (lesson) => lessonLevel(lesson) === code
+        ),
+      })).filter((group) => group.lessons.length > 0),
+    [language.lessons]
+  );
 
   const previewItems = (language.lessons[0]?.vocab ?? []).slice(0, 4);
 
@@ -109,7 +115,11 @@ export function LanguageDetail({ language }: { language: Language }) {
                 <Sparkles className="size-3.5" /> {language.difficulty}
               </span>
               <span className="chip">
-                <Headphones className="size-3.5" /> Audio on every word
+                <Headphones className="size-3.5" /> {language.lessons.length} lessons ·{" "}
+                {levelRange(language.lessons)}
+              </span>
+              <span className="chip">
+                <Sparkles className="size-3.5" /> Audio on every word
               </span>
             </div>
 
@@ -214,7 +224,7 @@ export function LanguageDetail({ language }: { language: Language }) {
               <div className="flex items-start justify-between gap-4">
                 <div>
                   <p className="flex items-center gap-2 text-sm font-semibold">
-                    <span>{meta.icon}</span> Unit {lessons[0]?.unit} · {meta.title}
+                    <span>{meta.icon}</span> {meta.code} · {meta.title}
                   </p>
                   <p className="mt-1 text-xs text-muted">{meta.subtitle}</p>
                 </div>
@@ -273,6 +283,9 @@ export function LanguageDetail({ language }: { language: Language }) {
                       <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-faint">
                         <span className="inline-flex items-center gap-1">
                           <BookOpen className="size-3" /> {lesson.vocab.length} words
+                        </span>
+                        <span className="rounded-full bg-surface-2 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-muted">
+                          {lessonLevel(lesson)}
                         </span>
                         <span className="inline-flex items-center gap-1">
                           <Clock className="size-3" /> ~4 min

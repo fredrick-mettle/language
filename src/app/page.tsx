@@ -14,7 +14,7 @@ import Link from "next/link";
 import { LanguageMark, LanguagePill } from "@/components/language-mark";
 import { Logo } from "@/components/logo";
 import { SpeakButton } from "@/components/speak-button";
-import { languages, totalLessons, totalPhrases } from "@/lib/content";
+import { languages, levelRange, totalLessons, totalPhrases } from "@/lib/content";
 
 const MARQUEE = [
   "hola",
@@ -130,9 +130,10 @@ export default function LandingPage() {
               </h1>
               <p className="mt-7 max-w-xl text-[1.05rem] leading-relaxed text-muted sm:text-lg">
                 Learn thirteen languages — from Spanish and French to Korean,
-                Hindi and Twi — through short, audio-rich lessons. Hear every
-                word, build real phrases, and keep a streak that actually
-                sticks.
+                Hindi and Twi — through short, audio-rich lessons. Every language
+                runs from A1 beginner to C2 mastery (English word power starts at
+                A2): hear every word, build real phrases, and keep a streak that
+                actually sticks.
               </p>
               <div className="mt-9 flex flex-wrap items-center gap-3">
                 <Link href="/learn" className="btn btn-primary h-13 px-7 text-[15px]">
@@ -311,7 +312,7 @@ export default function LandingPage() {
                 {language.nativeName !== language.name
                   ? `${language.nativeName} · `
                   : ""}
-                {language.lessons.length} lessons
+                {language.lessons.length} lessons · {levelRange(language.lessons)}
               </p>
               <p className="relative mt-4 min-h-10 text-sm leading-relaxed text-muted">
                 {language.tagline}

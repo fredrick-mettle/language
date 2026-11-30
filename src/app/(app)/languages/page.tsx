@@ -6,7 +6,7 @@ import { useMemo, useState } from "react";
 import { LanguageMark } from "@/components/language-mark";
 import { ProgressBar } from "@/components/progress-ring";
 import { useProgress } from "@/components/progress-provider";
-import { languages } from "@/lib/content";
+import { languages, levelRange } from "@/lib/content";
 import { languageStats } from "@/lib/progress";
 import { cn } from "@/lib/utils";
 
@@ -39,8 +39,9 @@ export default function LanguagesPage() {
         </h1>
         <p className="mt-2 text-sm leading-relaxed text-muted">
           World languages taught from English, plus a word-power course for
-          English itself. Every course has six short lessons, real
-          pronunciation and a phrasebook.
+          English itself. The twelve world languages are full A1–C2 paths of 18
+          short lessons; English word power adds 15 lessons from A2 up. Real
+          pronunciation and a phrasebook on every course.
           Go deep on one, or wander between them — your progress is kept separately.
         </p>
       </header>
@@ -109,7 +110,7 @@ export default function LanguagesPage() {
               </p>
 
               <div className="relative mt-5 flex items-center justify-between text-[11px] text-faint">
-                <span>{language.lessons.length} lessons</span>
+                <span>{language.lessons.length} lessons · {levelRange(language.lessons)}</span>
                 <span>{stats.vocabulary} words</span>
                 <span>
                   {!started

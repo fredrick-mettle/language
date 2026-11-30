@@ -26,11 +26,16 @@ export type LessonTip = {
   examples?: { target: string; english: string; roman?: string }[];
 };
 
+export type CEFR = "A1" | "A2" | "B1" | "B2" | "C1" | "C2";
+
 export type Lesson = {
   id: string;
   title: string;
   description: string;
-  unit: 1 | 2 | 3;
+  /** 1 = A1, 2 = A2, ... 6 = C2. Assigned by the course builder. */
+  unit: number;
+  /** CEFR level. Optional on legacy course files; normalized in the registry. */
+  level?: CEFR;
   icon: string;
   tip: LessonTip;
   vocab: Vocab[];
@@ -71,21 +76,80 @@ export type Language = {
    * a definition rather than a translation into another language.
    */
   mode?: "translation" | "vocabulary";
-  /** Optional per-course unit headings (English uses its own word-craft units). */
-  units?: Record<1 | 2 | 3, { title: string; subtitle: string; icon: string }>;
   facts: string[];
   script: ScriptInfo;
   lessons: Lesson[];
 };
 
-export const UNITS: Record<
-  1 | 2 | 3,
-  { title: string; subtitle: string; icon: string }
-> = {
-  1: { title: "Foundations", subtitle: "First words and good manners", icon: "🌱" },
-  2: { title: "Everyday life", subtitle: "Numbers, food and drink", icon: "☕" },
-  3: { title: "Out in the world", subtitle: "Getting around and meeting people", icon: "🧭" },
+export type LevelInfo = {
+  code: CEFR;
+  title: string;
+  subtitle: string;
+  icon: string;
+  /** Short promise used on cards and in the lesson header. */
+  blurb: string;
 };
+
+export const LEVELS: Record<CEFR, LevelInfo> = {
+  A1: {
+    code: "A1",
+    title: "Beginner",
+    subtitle: "First words, numbers and survival phrases",
+    icon: "🌱",
+    blurb: "You can greet people, count and order the basics.",
+  },
+  A2: {
+    code: "A2",
+    title: "Elementary",
+    subtitle: "Everyday situations and simple opinions",
+    icon: "☕",
+    blurb: "You can handle food, travel and short conversations.",
+  },
+  B1: {
+    code: "B1",
+    title: "Intermediate",
+    subtitle: "Feelings, plans and longer stories",
+    icon: "🧭",
+    blurb: "You can explain what you think, plan and remember.",
+  },
+  B2: {
+    code: "B2",
+    title: "Upper intermediate",
+    subtitle: "Work, health and the world around you",
+    icon: "💼",
+    blurb: "You can work, argue and handle real-life problems.",
+  },
+  C1: {
+    code: "C1",
+    title: "Advanced",
+    subtitle: "Debate, register and nuance",
+    icon: "🎓",
+    blurb: "You can shift register, hedge and hold your ground.",
+  },
+  C2: {
+    code: "C2",
+    title: "Mastery",
+    subtitle: "Rhetoric, negotiation and precision",
+    icon: "🏛️",
+    blurb: "You can persuade, negotiate and choose the exact word.",
+  },
+};
+
+export const LEVEL_ORDER: CEFR[] = ["A1", "A2", "B1", "B2", "C1", "C2"];
+
+export function lessonLevel(lesson: Lesson): CEFR {
+  return lesson.level ?? "A1";
+}
+
+export function levelRange(lessons: Lesson[]): string {
+  if (lessons.length === 0) return "A1";
+  const sorted = [...lessons].sort(
+    (a, b) => LEVEL_ORDER.indexOf(lessonLevel(a)) - LEVEL_ORDER.indexOf(lessonLevel(b))
+  );
+  const first = lessonLevel(sorted[0]);
+  const last = lessonLevel(sorted[sorted.length - 1]);
+  return first === last ? first : `${first}–${last}`;
+}
 
 export const CATEGORY_META: Record<
   VocabCategory,
