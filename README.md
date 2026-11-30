@@ -45,7 +45,7 @@ Run [`supabase/migrations/0001_profiles.sql`](supabase/migrations/0001_profiles.
 - a trigger that creates a profile on signup,
 - an `updated_at` trigger.
 
-Auth uses email + password. For a smooth demo, turn on **Confirm email → off** (Authentication → Providers → Email) so new accounts are usable immediately. For production, turn confirmation back on.
+Auth uses email + password. The hosted demo keeps **Confirm email → off** (Authentication → Providers → Email) so new accounts are usable immediately. Before a public launch, connect custom SMTP and turn confirmation on: Supabase's built-in mailer is limited to a couple of messages an hour, which also throttles password-reset emails.
 
 If the environment variables are absent, the account dialog gracefully explains that cloud sync is not configured and the app stays local-only.
 
