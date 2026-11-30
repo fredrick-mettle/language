@@ -65,7 +65,7 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-const themeScript = `try{var raw=localStorage.getItem("lingua.progress.v1");if(raw){var p=JSON.parse(raw);if(p&&p.settings&&p.settings.theme==="light"){document.documentElement.dataset.theme="light"}}}catch(e){}`;
+const themeScript = `try{var raw=localStorage.getItem("lingua.progress.v1");var th="dark";if(raw){var p=JSON.parse(raw);if(p&&p.settings&&p.settings.theme==="light"){th="light"}}if(th==="light"){document.documentElement.dataset.theme="light"}var color=th==="light"?"#f6f4ed":"#0a0b0f";document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){m.setAttribute("content",color)})}catch(e){}`;
 
 export default function RootLayout({
   children,

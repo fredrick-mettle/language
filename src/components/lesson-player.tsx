@@ -24,6 +24,7 @@ import { LanguageMark } from "@/components/language-mark";
 import { ProgressRing } from "@/components/progress-ring";
 import { useProgress } from "@/components/progress-provider";
 import { SpeakButton } from "@/components/speak-button";
+import { ThemeToggle } from "@/components/theme-toggle";
 import type { Language, Lesson, Vocab } from "@/lib/content";
 import { LEVELS, lessonLevel } from "@/lib/content";
 import {
@@ -42,9 +43,9 @@ const KIND_META: Record<
   { label: string; color: string }
 > = {
   choice: { label: "Choose", color: "text-brand" },
-  listen: { label: "Listen", color: "text-[#7cb0ff]" },
-  type: { label: "Type", color: "text-[#f0a45c]" },
-  build: { label: "Build", color: "text-[#c59bff]" },
+  listen: { label: "Listen", color: "text-listen" },
+  type: { label: "Type", color: "text-type" },
+  build: { label: "Build", color: "text-build" },
 };
 
 export function LessonPlayer({
@@ -268,6 +269,7 @@ export function LessonPlayer({
               />
             </div>
           </div>
+          <ThemeToggle className="size-9" />
           <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-2.5 py-1 text-[11px] font-semibold text-brand">
             <Zap className="size-3.5" />
             {potentialXp} XP

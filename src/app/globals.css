@@ -19,6 +19,9 @@
   --color-good: var(--good);
   --color-bad: var(--bad);
   --color-warn: var(--warn);
+  --color-listen: var(--listen);
+  --color-type: var(--type);
+  --color-build: var(--build);
 
   --radius-4xl: 2rem;
   --radius-5xl: 2.75rem;
@@ -39,6 +42,9 @@
   --good: #3ecf9a;
   --bad: #ff6b6b;
   --warn: #f6c453;
+  --listen: #7cb0ff;
+  --type: #f0a45c;
+  --build: #c59bff;
   color-scheme: dark;
 }
 
@@ -51,12 +57,15 @@ html[data-theme="light"] {
   --line-strong: rgba(18, 20, 26, 0.18);
   --fg: #15161c;
   --muted: #5f616b;
-  --faint: #787a84;
+  --faint: #62646e;
   --brand: #5f8000;
   --brand-ink: #fbffe9;
   --good: #0d7f58;
   --bad: #cf2f2f;
   --warn: #a46500;
+  --listen: #1d5fa8;
+  --type: #8a4500;
+  --build: #66379e;
   color-scheme: light;
 }
 

@@ -15,6 +15,7 @@ import { useState, type ReactNode } from "react";
 import { AuthDialog } from "@/components/auth-dialog";
 import { Logo } from "@/components/logo";
 import { ProgressRing } from "@/components/progress-ring";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { useProgress } from "@/components/progress-provider";
 import { xpToday } from "@/lib/progress";
 import { cn, levelInfo, todayKey } from "@/lib/utils";
@@ -49,7 +50,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         Skip to content
       </a>
       {/* Desktop sidebar */}
-      <aside className="fixed inset-y-0 left-0 z-40 hidden w-[264px] flex-col border-r border-line bg-surface/40 px-5 py-6 backdrop-blur-xl lg:flex">
+      <aside className="fixed inset-y-0 left-0 z-40 hidden w-[264px] flex-col overflow-y-auto border-r border-line bg-surface/40 px-5 py-6 backdrop-blur-xl lg:flex">
         <Logo />
 
         <nav className="mt-9 flex flex-col gap-1" aria-label="Main">
@@ -96,6 +97,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         </nav>
 
         <div className="mt-auto space-y-3">
+          <ThemeToggle variant="row" />
           <div className="rounded-3xl border border-line bg-surface-2/60 p-4">
             <div className="flex items-center justify-between">
               <span className="label">Daily goal</span>
@@ -180,9 +182,10 @@ export function AppShell({ children }: { children: ReactNode }) {
               <Flame className="size-3.5 text-brand" />
               {hydrated ? progress.streak.count : 0}
             </span>
-            <span className="chip !py-1.5 text-xs">
+            <span className="chip !py-1.5 text-xs max-[380px]:hidden">
               {hydrated ? progress.xp : 0} XP
             </span>
+            <ThemeToggle className="size-9" />
             <button
               type="button"
               onClick={() => setAuthOpen(true)}

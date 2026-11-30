@@ -146,7 +146,13 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
   // Apply theme to <html>.
   useEffect(() => {
     if (!hydrated) return;
-    document.documentElement.dataset.theme = progress.settings.theme;
+    const theme = progress.settings.theme;
+    document.documentElement.dataset.theme = theme;
+    document
+      .querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')
+      .forEach((meta) => {
+        meta.setAttribute("content", theme === "light" ? "#f6f4ed" : "#0a0b0f");
+      });
   }, [progress.settings.theme, hydrated]);
 
   const handleSignedIn = useCallback(

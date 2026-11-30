@@ -17,7 +17,7 @@ Built with **Next.js 16**, **React 19**, **Tailwind CSS 4**, optional **Supabase
 - **Phrasebook** with all 2,035 phrases, search across every language, category filters, favourites and a "practise saved words" flow.
 - **Progress dashboard** — XP, levels, streaks, 7/14-day activity, per-language progress and 8 achievements.
 - **Guest-first** — everything works and persists locally without an account. Sign in (optional) to sync through Supabase.
-- **Dark / light theme**, daily goals, audio preferences, keyboard shortcuts and reduced-motion support.
+- **Dark / light theme**, switchable from the landing page, sidebar, mobile header, lesson player and profile, with daily goals, audio preferences, keyboard shortcuts and reduced-motion support.
 
 ## Run it locally
 

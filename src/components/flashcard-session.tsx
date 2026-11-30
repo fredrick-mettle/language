@@ -32,7 +32,7 @@ const RATINGS: {
   { id: "again", label: "Again", hint: "soon", className: "border-bad/30 text-bad hover:bg-bad/10" },
   { id: "hard", label: "Hard", hint: "2 days", className: "border-warn/30 text-warn hover:bg-warn/10" },
   { id: "good", label: "Got it", hint: "4 days", className: "border-good/30 text-good hover:bg-good/10" },
-  { id: "easy", label: "Easy", hint: "2 weeks", className: "border-[#7cb0ff]/30 text-[#7cb0ff] hover:bg-[#7cb0ff]/10" },
+  { id: "easy", label: "Easy", hint: "2 weeks", className: "border-listen/30 text-listen hover:bg-listen/10" },
 ];
 
 const RATING_MAP: Record<

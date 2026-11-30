@@ -14,6 +14,7 @@ import Link from "next/link";
 import { LanguageMark, LanguagePill } from "@/components/language-mark";
 import { Logo } from "@/components/logo";
 import { SpeakButton } from "@/components/speak-button";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { languages, levelRange, totalLessons, totalPhrases } from "@/lib/content";
 
 const MARQUEE = [
@@ -85,6 +86,7 @@ export default function LandingPage() {
             </a>
           </nav>
           <div className="flex items-center gap-2.5">
+            <ThemeToggle className="hidden min-[400px]:inline-flex" />
             <Link href="/profile" className="hidden text-sm text-muted transition hover:text-fg sm:block">
               Sign in
             </Link>
@@ -617,6 +619,10 @@ export default function LandingPage() {
               <p className="flex items-center gap-1.5 text-muted">
                 <Volume2 className="size-3.5" /> Audio by your browser
               </p>
+              <div className="flex items-center gap-2 pt-1 text-muted">
+                <span>Theme</span>
+                <ThemeToggle className="size-7" />
+              </div>
               <div className="flex gap-3 pt-1">
                 <Link href="/privacy" className="text-muted hover:text-fg">
                   Privacy
