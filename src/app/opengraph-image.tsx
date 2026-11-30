@@ -1,20 +1,20 @@
 import { ImageResponse } from "next/og";
+import { languages, totalLessons } from "@/lib/content";
 
-export const alt = "Lingua — learn a language, one small win at a time";
+export const alt = "Lingua — thirteen languages, one small win at a time";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 const GLOBE = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="18" fill="#d6f45f"/><g fill="none" stroke="#0c0f04" stroke-width="3.4"><circle cx="32" cy="32" r="18"/><ellipse cx="32" cy="32" rx="8.4" ry="18"/><path d="M14.6 25.5h34.8M14.6 38.5h34.8" stroke-linecap="round"/></g></svg>`;
 const GLOBE_URL = `data:image/svg+xml;base64,${Buffer.from(GLOBE).toString("base64")}`;
 
-const LANGS = [
-  { code: "Es", from: "#ffb020", to: "#ff5a3c" },
-  { code: "Fr", from: "#4f8dff", to: "#8b5cf6" },
-  { code: "Ja", from: "#ff6fae", to: "#ff4d6d" },
-  { code: "Ar", from: "#22c55e", to: "#0ea5a4" },
-  { code: "Sw", from: "#fb923c", to: "#f59e0b" },
-  { code: "Tw", from: "#eab308", to: "#22c55e" },
-];
+const SHOWCASE = ["es", "fr", "de", "it", "pt", "ja", "ko", "hi"];
+const LANGS = SHOWCASE.flatMap((code) => {
+  const language = languages.find((item) => item.code === code);
+  return language
+    ? [{ code: code.toUpperCase(), from: language.accent.from, to: language.accent.to }]
+    : [];
+});
 
 export default async function Image() {
   return new ImageResponse(
@@ -80,7 +80,7 @@ export default async function Image() {
               marginBottom: 26,
             }}
           >
-            6 languages · 36 lessons · free forever
+            {languages.length} languages · {totalLessons} lessons · free forever
           </div>
           <div
             style={{
@@ -108,8 +108,8 @@ export default async function Image() {
               maxWidth: 720,
             }}
           >
-            Short, audio-rich lessons in six languages — with reviews that
-            make words stick.
+            Short, audio-rich lessons in thirteen languages — with reviews
+            that make words stick.
           </div>
         </div>
 

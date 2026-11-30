@@ -4,7 +4,11 @@ export type VocabCategory =
   | "numbers"
   | "food"
   | "travel"
-  | "people";
+  | "people"
+  | "verbs"
+  | "adjectives"
+  | "idioms"
+  | "connectors";
 
 export type Vocab = {
   id: string;
@@ -62,6 +66,11 @@ export type Language = {
   family: string;
   region: string;
   difficulty: "Easy" | "Moderate" | "Challenging";
+  /**
+   * "vocabulary" is used for the English word-power course, where the gloss is
+   * a definition rather than a translation into another language.
+   */
+  mode?: "translation" | "vocabulary";
   facts: string[];
   script: ScriptInfo;
   lessons: Lesson[];
@@ -86,6 +95,10 @@ export const CATEGORY_META: Record<
   food: { label: "Food & drink", icon: "🍽️" },
   travel: { label: "Getting around", icon: "🧭" },
   people: { label: "People", icon: "👥" },
+  verbs: { label: "Actions", icon: "🔁" },
+  adjectives: { label: "Description", icon: "🎨" },
+  idioms: { label: "Idioms", icon: "🪄" },
+  connectors: { label: "Linking words", icon: "🔗" },
 };
 
 export function rows(

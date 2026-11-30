@@ -261,7 +261,7 @@ export function FlashcardSession({
               style={{ background: language.accent.to }}
             />
             <span className="relative text-[10px] uppercase tracking-[0.18em] text-faint">
-              {language.name} → English
+              {language.name} → {language.mode === "vocabulary" ? "meaning" : "English"}
             </span>
             <p
               className="relative mt-5 font-display text-4xl font-medium leading-tight tracking-tight sm:text-5xl"
@@ -309,7 +309,7 @@ export function FlashcardSession({
               style={{ background: language.accent.to }}
             />
             <span className="relative text-[10px] uppercase tracking-[0.18em] text-faint">
-              English
+              {language.mode === "vocabulary" ? "Meaning" : "English"}
             </span>
             <p className="relative mt-5 font-display text-3xl font-medium leading-snug tracking-tight sm:text-4xl">
               {card.vocab.english}

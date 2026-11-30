@@ -35,10 +35,12 @@ export default function LanguagesPage() {
       <header className="max-w-2xl">
         <p className="label">The library</p>
         <h1 className="mt-2 font-display text-3xl font-semibold tracking-tight sm:text-4xl">
-          Six languages. Where do you begin?
+          {languages.length} languages. Where do you begin?
         </h1>
         <p className="mt-2 text-sm leading-relaxed text-muted">
-          Every course has six short lessons, real pronunciation and a phrasebook.
+          World languages taught from English, plus a word-power course for
+          English itself. Every course has six short lessons, real
+          pronunciation and a phrasebook.
           Go deep on one, or wander between them — your progress is kept separately.
         </p>
       </header>

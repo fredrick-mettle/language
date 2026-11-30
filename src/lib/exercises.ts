@@ -106,6 +106,7 @@ export function buildExercises(
 ): Exercise[] {
   const pool = allVocab(language);
   const random = mulberry32(hashString(seed));
+  const vocabularyMode = language.mode === "vocabulary";
   const exercises: Exercise[] = [];
 
   items.forEach((item, index) => {
@@ -162,7 +163,9 @@ export function buildExercises(
         kind: "type",
         direction: "e2t",
         vocabId: item.id,
-        instruction: `Type it in ${language.name}`,
+        instruction: vocabularyMode
+          ? "Type the word or phrase"
+          : `Type it in ${language.name}`,
         prompt: item.english,
         answer: item.target,
         hint: item.roman ?? item.note,
@@ -179,7 +182,9 @@ export function buildExercises(
         kind: "choice",
         direction: "e2t",
         vocabId: item.id,
-        instruction: `How do you say this in ${language.name}?`,
+        instruction: vocabularyMode
+          ? "Which word matches this meaning?"
+          : `How do you say this in ${language.name}?`,
         prompt: item.english,
         audioText: undefined,
         answer: item.target,
@@ -201,7 +206,9 @@ export function buildExercises(
         kind: "build",
         direction: "e2t",
         vocabId: item.id,
-        instruction: `Build the phrase in ${language.name}`,
+        instruction: vocabularyMode
+          ? "Build the phrase that fits"
+          : `Build the phrase in ${language.name}`,
         prompt: item.english,
         answer: item.target,
         solutionTokens,

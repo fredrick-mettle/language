@@ -1,6 +1,13 @@
 import { arabic } from "./arabic";
+import { english } from "./english";
 import { french } from "./french";
+import { german } from "./german";
+import { hindi } from "./hindi";
+import { italian } from "./italian";
 import { japanese } from "./japanese";
+import { korean } from "./korean";
+import { mandarin } from "./mandarin";
+import { portuguese } from "./portuguese";
 import { spanish } from "./spanish";
 import { swahili } from "./swahili";
 import { twi } from "./twi";
@@ -11,10 +18,17 @@ export * from "./types";
 export const languages: Language[] = [
   spanish,
   french,
+  german,
+  italian,
+  portuguese,
   japanese,
-  swahili,
+  korean,
+  mandarin,
+  hindi,
   arabic,
+  swahili,
   twi,
+  english,
 ];
 
 export const languageByCode: Record<string, Language> = Object.fromEntries(

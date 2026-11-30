@@ -33,15 +33,36 @@ const MARQUEE = [
   "bonsoir",
   "おはよう",
   "أهلاً",
+  "danke",
+  "ciao",
+  "obrigado",
+  "감사합니다",
+  "谢谢",
+  "धन्यवाद",
+  "thanks",
+  "guten Tag",
+  "buongiorno",
+  "bom dia",
+  "안녕하세요",
+  "你好",
+  "नमस्ते",
+  "hello",
 ];
 
 const THANK_YOU = [
   { code: "es", word: "gracias", hint: "Spanish" },
   { code: "fr", word: "merci", hint: "French" },
+  { code: "de", word: "danke", hint: "German" },
+  { code: "it", word: "grazie", hint: "Italian" },
+  { code: "pt", word: "obrigado", hint: "Portuguese" },
   { code: "ja", word: "ありがとう", hint: "Japanese" },
+  { code: "ko", word: "감사합니다", hint: "Korean" },
+  { code: "zh", word: "谢谢", hint: "Mandarin" },
+  { code: "hi", word: "धन्यवाद", hint: "Hindi" },
   { code: "ar", word: "شكراً", hint: "Arabic" },
   { code: "sw", word: "asante", hint: "Swahili" },
   { code: "tw", word: "medaase", hint: "Twi" },
+  { code: "en", word: "thank you", hint: "English" },
 ];
 
 export default function LandingPage() {
@@ -106,9 +127,10 @@ export default function LandingPage() {
                 </span>
               </h1>
               <p className="mt-7 max-w-xl text-[1.05rem] leading-relaxed text-muted sm:text-lg">
-                Learn Spanish, French, Japanese, Arabic, Swahili and Twi through
-                short, audio-rich lessons. Hear every word, build real phrases,
-                and keep a streak that actually sticks.
+                Learn thirteen languages — from Spanish and French to Korean,
+                Hindi and Twi — through short, audio-rich lessons. Hear every
+                word, build real phrases, and keep a streak that actually
+                sticks.
               </p>
               <div className="mt-9 flex flex-wrap items-center gap-3">
                 <Link href="/learn" className="btn btn-primary h-13 px-7 text-[15px]">
@@ -232,7 +254,7 @@ export default function LandingPage() {
       <section className="mx-auto max-w-6xl px-5 py-14 lg:px-8">
         <div className="grid grid-cols-2 gap-6 sm:grid-cols-4">
           {[
-            { value: "6", label: "languages, curated" },
+            { value: String(languages.length), label: "languages, curated" },
             { value: String(totalLessons), label: "bite-size lessons" },
             { value: `${totalPhrases}+`, label: "words & phrases" },
             { value: "100%", label: "free, no ads" },
@@ -253,7 +275,7 @@ export default function LandingPage() {
           <div className="max-w-xl">
             <p className="label">Choose your adventure</p>
             <h2 className="mt-3 font-display text-4xl font-semibold tracking-tight sm:text-5xl">
-              Six doorways into
+              {languages.length} doorways into
               <br />
               <span className="font-serif italic font-normal text-muted">the same world.</span>
             </h2>
@@ -398,7 +420,7 @@ export default function LandingPage() {
                 },
                 {
                   icon: Globe2,
-                  title: "Six languages, one place",
+                  title: "Every language, one place",
                   body: "Study one seriously or dip into several. Your progress in each stays separate and safe.",
                 },
               ].map((feature) => (
@@ -474,7 +496,7 @@ export default function LandingPage() {
         <div className="rounded-5xl border border-line bg-surface p-6 sm:p-10">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="label">One word, six ways</p>
+              <p className="label">One word, {THANK_YOU.length} ways</p>
               <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight sm:text-4xl">
                 Thank you.
               </h2>
@@ -544,7 +566,7 @@ export default function LandingPage() {
                 href="/languages"
                 className="btn border border-brand-ink/20 px-6 py-3.5 text-[15px] text-brand-ink hover:bg-brand-ink/5"
               >
-                See all 6 languages
+                See all {languages.length} languages
               </Link>
             </div>
           </div>
@@ -556,9 +578,9 @@ export default function LandingPage() {
           <div>
             <Logo />
             <p className="mt-3 max-w-sm text-xs leading-relaxed text-muted">
-              A calmer way to learn languages. Six courses, real audio, and a
-              vocabulary that grows with you. Built with Next.js, Supabase and
-              Vercel.
+              A calmer way to learn languages. {languages.length} courses, real
+              audio, and a vocabulary that grows with you. Built with Next.js,
+              Supabase and Vercel.
             </p>
           </div>
           <div className="flex flex-wrap gap-8 text-xs">

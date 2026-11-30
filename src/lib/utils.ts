@@ -40,6 +40,7 @@ export function normalizeAnswer(value: string): string {
     .replace(/[ɛ]/g, "e")
     .replace(/[ɔ]/g, "o")
     .replace(/[’‘`']/g, "")
+    .replace(/ß/g, "ss")
     .replace(/[.!?¿¡,;:،؟…«»"()\[\]「」『』【】・。、，！？〜～]/g, " ")
     .replace(/[-–—]/g, " ")
     .replace(/\s+/g, " ")

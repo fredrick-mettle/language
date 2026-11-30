@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     template: "%s · Lingua",
   },
   description:
-    "Learn Spanish, French, Japanese, Arabic, Swahili and Twi through short, audio-rich lessons, spaced-repetition reviews and daily streaks. Free, no sign-up required.",
+    "Learn Spanish, French, German, Italian, Portuguese, Japanese, Korean, Mandarin, Hindi, Arabic, Swahili and Twi through short, audio-rich lessons, plus an English word-power course. Free, no sign-up required.",
   applicationName: "Lingua",
   keywords: [
     "language learning",
@@ -25,6 +25,12 @@ export const metadata: Metadata = {
     "learn Arabic",
     "learn Swahili",
     "learn Twi",
+    "learn German",
+    "learn Italian",
+    "learn Portuguese",
+    "learn Korean",
+    "learn Mandarin",
+    "learn Hindi",
     "flashcards",
     "spaced repetition",
   ],
@@ -32,12 +38,12 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Lingua — the whole world is a conversation",
     description:
-      "Six languages, thirty-six short lessons, audio pronunciation and smart reviews. Start with one small win today.",
+      "Thirteen languages, seventy-eight short lessons, audio pronunciation and smart reviews. Start with one small win today.",
   },
   openGraph: {
     title: "Lingua — the whole world is a conversation",
     description:
-      "Six languages, thirty-six short lessons, audio pronunciation and smart reviews. Start with one small win today.",
+      "Thirteen languages, seventy-eight short lessons, audio pronunciation and smart reviews. Start with one small win today.",
     type: "website",
     siteName: "Lingua",
   },

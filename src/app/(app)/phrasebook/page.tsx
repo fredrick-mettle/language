@@ -61,28 +61,56 @@ export default function PhrasebookPage() {
     });
   }, [allEntries, lang, category, savedOnly, query, progress.favorites]);
 
+  const availableCategories = useMemo(() => {
+    const present = new Set(
+      allEntries
+        .filter((entry) => lang === "all" || entry.language.code === lang)
+        .map((entry) => entry.vocab.category)
+    );
+    return CATEGORIES.filter((id) => present.has(id));
+  }, [allEntries, lang]);
+
+  useEffect(() => {
+    if (category !== "all" && !availableCategories.includes(category)) {
+      setCategory("all");
+    }
+  }, [availableCategories, category]);
+
+  const browsingAllLanguages =
+    lang === "all" && !query.trim() && category === "all" && !savedOnly;
+
   const groups = useMemo(() => {
     if (lang === "all") {
       return languages
-        .map((language) => ({
-          key: language.code,
-          title: language.name,
-          subtitle: language.nativeName,
-          language,
-          category: undefined as VocabCategory | undefined,
-          items: filtered.filter((entry) => entry.language.code === language.code),
-        }))
+        .map((language) => {
+          const matches = filtered.filter(
+            (entry) => entry.language.code === language.code
+          );
+          return {
+            key: language.code,
+            title: language.name,
+            subtitle: language.nativeName,
+            language,
+            category: undefined as VocabCategory | undefined,
+            items: browsingAllLanguages ? matches.slice(0, 6) : matches,
+            total: matches.length,
+          };
+        })
         .filter((group) => group.items.length > 0);
     }
-    return CATEGORIES.map((id) => ({
-      key: id,
-      title: CATEGORY_META[id].label,
-      subtitle: `${CATEGORY_META[id].icon}`,
-      language: undefined as Language | undefined,
-      category: id,
-      items: filtered.filter((entry) => entry.vocab.category === id),
-    })).filter((group) => group.items.length > 0);
-  }, [filtered, lang]);
+    return CATEGORIES.map((id) => {
+      const matches = filtered.filter((entry) => entry.vocab.category === id);
+      return {
+        key: id,
+        title: CATEGORY_META[id].label,
+        subtitle: `${CATEGORY_META[id].icon}`,
+        language: undefined as Language | undefined,
+        category: id,
+        items: matches,
+        total: matches.length,
+      };
+    }).filter((group) => group.items.length > 0);
+  }, [filtered, lang, browsingAllLanguages]);
 
   const activeLanguage =
     lang === "all" ? undefined : languages.find((language) => language.code === lang);
@@ -96,8 +124,9 @@ export default function PhrasebookPage() {
             Your words, all in one place.
           </h1>
           <p className="mt-2 text-sm leading-relaxed text-muted">
-            {allEntries.length} phrases across six languages. Search, listen, star
-            the ones you love — then practise your saved list.
+            {allEntries.length} phrases across {languages.length} languages.
+            Search, listen, star the ones you love — then practise your saved
+            list.
           </p>
         </div>
         <Link href="/practice?source=favorites" className="btn btn-ghost h-10 px-4 text-xs">
@@ -193,7 +222,7 @@ export default function PhrasebookPage() {
           >
             Everything
           </button>
-          {CATEGORIES.map((id) => (
+          {availableCategories.map((id) => (
             <button
               key={id}
               type="button"
@@ -259,7 +288,11 @@ export default function PhrasebookPage() {
                   </h2>
                   <p className="text-[11px] text-faint">
                     {group.language
-                      ? `${group.subtitle} · ${group.items.length} phrases`
+                      ? `${group.subtitle} · ${
+                          group.items.length < group.total
+                            ? `${group.items.length} of ${group.total}`
+                            : group.total
+                        } phrases`
                       : `${group.items.length} phrases`}
                   </p>
                 </div>
@@ -334,6 +367,21 @@ export default function PhrasebookPage() {
                   );
                 })}
               </ul>
+              {group.language && group.items.length < group.total && (
+                <div className="border-t border-line px-4 py-2.5 text-center">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setLang(group.language!.code);
+                      window.scrollTo({ top: 0, behavior: "smooth" });
+                    }}
+                    className="inline-flex items-center gap-1 text-xs font-medium text-muted transition hover:text-fg"
+                  >
+                    View all {group.total} in {group.language.name}
+                    <ArrowRight className="size-3.5" />
+                  </button>
+                </div>
+              )}
             </div>
           </section>
         ))}

@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "Lingua — learn a language",
     short_name: "Lingua",
     description:
-      "Short, audio-rich lessons in Spanish, French, Japanese, Arabic, Swahili and Twi.",
+      "Short, audio-rich lessons in thirteen languages, from Spanish and French to Korean, Hindi and Twi.",
     start_url: "/learn",
     display: "standalone",
     background_color: "#0a0b0f",

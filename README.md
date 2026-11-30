@@ -1,16 +1,20 @@
 # Lingua
 
-A calm, audio-rich language-learning web app. Six courses — Spanish, French, Japanese, Arabic, Swahili and Twi — with short lessons, spaced-repetition reviews, a searchable phrasebook and daily streaks.
+A calm, audio-rich language-learning web app. Thirteen courses — Spanish, French, German, Italian, Portuguese, Japanese, Korean, Mandarin Chinese, Hindi, Arabic, Swahili, Twi and English — with short lessons, spaced-repetition reviews, a searchable phrasebook and daily streaks.
+
+Live at **[lingua-two-xi.vercel.app](https://lingua-two-xi.vercel.app)**.
 
 Built with **Next.js 16**, **React 19**, **Tailwind CSS 4**, optional **Supabase** accounts/cloud sync, and deployed on **Vercel**.
 
 ## What's inside
 
-- **36 lessons** across 6 languages, each mixing four exercise types: multiple choice, listening, typing and phrase building.
+- **78 lessons** across 13 courses, each mixing four exercise types: multiple choice, listening, typing and phrase building.
+- **655 words and phrases** in total, from first hellos to numbers, food, travel and family.
+- **English word power** — because English is the app's home language, its course teaches precise verbs, vivid adjectives, idioms, connectors and small talk through plain-English definitions instead of translations.
 - **Real audio** on every word through the browser's Web Speech API, including a slow playback mode and a graceful fallback where a language has no native voice (Twi).
 - **Spaced repetition** — every answer schedules the word into a Leitner-style box (1 day → 2 weeks).
 - **Daily review, quick quizzes and flashcards** with self-rated recall.
-- **Phrasebook** with 300+ phrases, search, category filters, favourites and a "practise saved words" flow.
+- **Phrasebook** with all 655 phrases, search across every language, category filters, favourites and a "practise saved words" flow.
 - **Progress dashboard** — XP, levels, streaks, 7/14-day activity, per-language progress and 8 achievements.
 - **Guest-first** — everything works and persists locally without an account. Sign in (optional) to sync through Supabase.
 - **Dark / light theme**, daily goals, audio preferences, keyboard shortcuts and reduced-motion support.
@@ -59,7 +63,7 @@ src/
     (app)/profile                account, stats, settings
   components/                    app shell, lesson player, auth, cards…
   lib/
-    content/                     curated language data (types + 6 courses)
+    content/                     curated language data (types + 13 courses)
     exercises.ts                 deterministic exercise & quiz generation
     progress.ts                  XP, streaks, SRS scheduling, achievements
     study.ts                     review-queue helpers
@@ -68,13 +72,31 @@ src/
 supabase/migrations/             SQL schema for cloud sync
 ```
 
+## Course catalogue
+
+| Course | Code | Lessons | Words | Level |
+| --- | --- | ---: | ---: | --- |
+| Spanish | `es` | 6 | 52 | Easy |
+| French | `fr` | 6 | 52 | Easy |
+| German | `de` | 6 | 50 | Moderate |
+| Italian | `it` | 6 | 50 | Easy |
+| Portuguese (Brazilian) | `pt` | 6 | 50 | Easy |
+| Japanese | `ja` | 6 | 52 | Challenging |
+| Korean | `ko` | 6 | 50 | Moderate |
+| Mandarin Chinese | `zh` | 6 | 50 | Challenging |
+| Hindi | `hi` | 6 | 50 | Moderate |
+| Arabic | `ar` | 6 | 51 | Challenging |
+| Swahili | `sw` | 6 | 51 | Moderate |
+| Twi | `tw` | 6 | 49 | Moderate |
+| English (word power) | `en` | 6 | 48 | Moderate |
+
 ## Content model
 
-Every language is a typed object (`src/lib/content/types.ts`) holding metadata, a script/alphabet guide, cultural notes and six lessons. A lesson is a curated list of vocabulary entries with optional romanization and usage notes. Exercises are generated deterministically from that data with a seeded PRNG, so there is no separate exercise-authoring step — add words and the lesson, review queue, phrasebook and quizzes all update.
+Every language is a typed object (`src/lib/content/types.ts`) holding metadata, a script/alphabet guide, cultural notes and six lessons. Twelve are translation courses (target language → English); English sets `mode: "vocabulary"` so its glosses read as definitions and the exercise prompts adapt. A lesson is a curated list of vocabulary entries with optional romanization and usage notes. Exercises are generated deterministically from that data with a seeded PRNG, so there is no separate exercise-authoring step — add words and the lesson, review queue, phrasebook and quizzes all update.
 
 ## Notes
 
-- Audio quality depends on the voices installed on the visitor's device. Japanese, Arabic, Spanish, French and Swahili have broad voice coverage; Twi usually does not yet, and the app tells the learner so.
+- Audio quality depends on the voices installed on the visitor's device. Spanish, French, German, Italian, Portuguese, Japanese, Korean, Mandarin, Hindi, Arabic and English have broad voice coverage; Swahili is common, while Twi usually falls back and the app tells the learner so.
 - Progress is local-first. Cloud saves are debounced, and signing in merges local + remote snapshots (maximum XP, union of cards/favourites, latest streak).
 - No accounts, analytics or cookies are required to learn.
 
@@ -85,5 +107,5 @@ npm run dev        # start the dev server
 npm run build      # production build
 npm run start      # serve the production build
 npm run typecheck  # TypeScript check
-npm run validate:content  # verify all 36 lessons, exercises and scheduler rules
+npm run validate:content  # verify all 78 lessons, exercises and scheduler rules
 ```

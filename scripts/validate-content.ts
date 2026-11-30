@@ -4,6 +4,7 @@ import {
   getLesson,
   languages,
   totalLessons,
+  totalPhrases,
 } from "../src/lib/content/index";
 import {
   buildExercises,
@@ -27,16 +28,33 @@ function ok(condition: unknown, message: string) {
   checks += 1;
 }
 
-ok(languages.length === 6, "expected six languages");
-ok(totalLessons === 36, "expected 36 lessons");
+ok(languages.length === 13, "expected thirteen languages");
+ok(totalLessons === 78, "expected 78 lessons");
+ok(totalPhrases === 655, "expected 655 words and phrases");
+ok(new Set(languages.map((language) => language.code)).size === 13, "unique language codes");
+for (const code of ["es", "fr", "de", "it", "pt", "ja", "ko", "zh", "hi", "ar", "sw", "tw", "en"]) {
+  ok(languages.some((language) => language.code === code), `course missing: ${code}`);
+}
 
 for (const language of languages) {
   ok(language.lessons.length === 6, `${language.code}: six lessons`);
   ok(language.script.chars.length >= 8, `${language.code}: script guide`);
   ok(language.facts.length >= 3, `${language.code}: cultural facts`);
+  ok(language.tagline.length > 10, `${language.code}: tagline`);
+  ok(language.description.length > 80, `${language.code}: description`);
+  ok(language.ttsLocale.includes("-"), `${language.code}: TTS locale`);
+  ok(language.script.chars.every((char) => char.char && char.name && char.sound), `${language.code}: script entries complete`);
   const vocab = allVocab(language);
   const ids = new Set(vocab.map((item) => item.id));
   ok(ids.size === vocab.length, `${language.code}: unique vocab ids`);
+  ok(
+    new Set(vocab.map((item) => normalizeAnswer(item.target))).size === vocab.length,
+    `${language.code}: unique target strings`
+  );
+  ok(
+    new Set(vocab.map((item) => normalizeAnswer(item.english))).size === vocab.length,
+    `${language.code}: unique glosses`
+  );
   ok(vocab.length >= 40, `${language.code}: at least 40 words`);
 
   for (const lesson of language.lessons) {
@@ -106,6 +124,27 @@ ok(normalizeAnswer("Ɛte sɛn?") === "ete sen", "ɛ/ɔ folding");
 ok(normalizeAnswer("こんにちは。") === "こんにちは", "Japanese punctuation");
 ok(normalizeAnswer("  MAÑANA  ") === "manana", "case & spacing");
 ok(normalizeAnswer("ma'a as-salama") === "maa as salama", "apostrophes & hyphens");
+ok(normalizeAnswer("heiße") === "heisse", "German eszett folding");
+ok(normalizeAnswer("Kitchen") === normalizeAnswer("kitchen"), "English case folding");
+
+// English word-power mode
+const english = languages.find((language) => language.code === "en")!;
+ok(english.mode === "vocabulary", "English uses vocabulary mode");
+const englishExercises = buildLessonExercises(english, english.lessons[0]);
+ok(
+  englishExercises.some(
+    (exercise) => exercise.instruction === "Which word matches this meaning?"
+  ),
+  "English meaning-matching instruction"
+);
+ok(
+  englishExercises.some((exercise) => exercise.instruction === "Type the word or phrase"),
+  "English typing instruction"
+);
+ok(
+  englishExercises.every((exercise) => !exercise.instruction.includes("How do you say this in English")),
+  "English has no translation-to-itself prompts"
+);
 
 // Spaced repetition / progress
 let progress = createEmptyProgress();

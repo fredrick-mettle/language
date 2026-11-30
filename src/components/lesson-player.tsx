@@ -225,6 +225,7 @@ export function LessonPlayer({
   }
 
   const kindMeta = KIND_META[current.kind];
+  const promptChip = language.mode === "vocabulary" ? "meaning" : "in English";
   const showRoman =
     Boolean(vocab?.roman) &&
     (current.kind === "choice" ||
@@ -336,7 +337,7 @@ export function LessonPlayer({
 
           {current.kind === "choice" && current.direction === "e2t" && (
             <div className="flex flex-col items-center pb-2 pt-4 text-center">
-              <span className="chip !bg-surface-2">in English</span>
+              <span className="chip !bg-surface-2">{promptChip}</span>
               <p className="mt-4 font-display text-3xl font-medium leading-tight tracking-tight sm:text-4xl">
                 {current.prompt}
               </p>
@@ -356,7 +357,7 @@ export function LessonPlayer({
           {current.kind === "type" && (
             <div>
               <div className="flex flex-col items-center pb-2 pt-3 text-center">
-                <span className="chip !bg-surface-2">in English</span>
+                <span className="chip !bg-surface-2">{promptChip}</span>
                 <p className="mt-4 font-display text-3xl font-medium leading-tight tracking-tight sm:text-4xl">
                   {current.prompt}
                 </p>
@@ -418,7 +419,7 @@ export function LessonPlayer({
           {current.kind === "build" && (
             <div>
               <div className="flex flex-col items-center pb-1 pt-3 text-center">
-                <span className="chip !bg-surface-2">in English</span>
+                <span className="chip !bg-surface-2">{promptChip}</span>
                 <p className="mt-4 font-display text-2xl font-medium leading-tight tracking-tight sm:text-3xl">
                   {current.prompt}
                 </p>
