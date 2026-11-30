@@ -99,7 +99,10 @@ export default function LanguagesPage() {
                 {language.name}
               </h2>
               <p className="relative text-sm text-muted">
-                {language.nativeName} · {language.region}
+                {language.nativeName !== language.name
+                  ? `${language.nativeName} · `
+                  : ""}
+                {language.region}
               </p>
               <p className="relative mt-3 min-h-10 text-sm leading-relaxed text-muted">
                 {language.tagline}
@@ -108,7 +111,13 @@ export default function LanguagesPage() {
               <div className="relative mt-5 flex items-center justify-between text-[11px] text-faint">
                 <span>{language.lessons.length} lessons</span>
                 <span>{stats.vocabulary} words</span>
-                <span>{stats.due > 0 ? `${stats.due} due` : "up to date"}</span>
+                <span>
+                  {!started
+                    ? "new course"
+                    : stats.due > 0
+                      ? `${stats.due} due`
+                      : "no reviews due"}
+                </span>
               </div>
               <div className="relative mt-2">
                 <ProgressBar
@@ -159,9 +168,9 @@ export default function LanguagesPage() {
       <div className="rounded-3xl border border-line bg-surface/50 p-5 text-xs leading-relaxed text-muted">
         <strong className="font-semibold text-fg">A note on difficulty.</strong>{" "}
         &ldquo;Easy&rdquo; means the script and sounds are close to English, not
-        that the language is simple. Japanese and Arabic are rated challenging
-        because of their writing systems and formality — but every lesson here is
-        still short enough to finish today.
+        that the language is simple. Japanese, Mandarin Chinese and Arabic are
+        rated challenging because of their writing systems and formality — but
+        every lesson here is still short enough to finish today.
       </div>
     </div>
   );

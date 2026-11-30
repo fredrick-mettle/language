@@ -49,6 +49,8 @@ const MARQUEE = [
   "hello",
 ];
 
+const SPOTLIGHT = languages.find((language) => language.code === "ja") ?? languages[0];
+
 const THANK_YOU = [
   { code: "es", word: "gracias", hint: "Spanish" },
   { code: "fr", word: "merci", hint: "French" },
@@ -189,7 +191,7 @@ export default function LandingPage() {
                 style={{ ["--tilt" as string]: "4deg", animationDelay: "0.8s" }}
               >
                 <div className="flex items-center justify-between">
-                  <LanguagePill language={languages[2]} />
+                  <LanguagePill language={SPOTLIGHT} />
                   <SpeakButton text="こんにちは" locale="ja-JP" />
                 </div>
                 <p className="mt-4 font-display text-3xl font-medium leading-tight">
@@ -306,7 +308,10 @@ export default function LandingPage() {
                 {language.name}
               </h3>
               <p className="relative text-sm text-muted">
-                {language.nativeName} · {language.lessons.length} lessons
+                {language.nativeName !== language.name
+                  ? `${language.nativeName} · `
+                  : ""}
+                {language.lessons.length} lessons
               </p>
               <p className="relative mt-4 min-h-10 text-sm leading-relaxed text-muted">
                 {language.tagline}

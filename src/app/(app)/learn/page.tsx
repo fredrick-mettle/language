@@ -258,9 +258,11 @@ export default function LearnPage() {
                     <div className="flex items-baseline justify-between gap-3">
                       <p className="truncate text-sm font-medium">
                         {language.name}
-                        <span className="ml-2 hidden text-xs font-normal text-faint sm:inline">
-                          {language.nativeName}
-                        </span>
+                        {language.nativeName !== language.name && (
+                          <span className="ml-2 hidden text-xs font-normal text-faint sm:inline">
+                            {language.nativeName}
+                          </span>
+                        )}
                       </p>
                       <span className="shrink-0 text-[11px] text-faint">
                         {languageStat.lessonsDone}/{languageStat.lessonsTotal} lessons
