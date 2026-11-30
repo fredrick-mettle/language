@@ -49,7 +49,9 @@ npm run android    # Android emulator or device
 npm run web        # browser preview of the native UI
 ```
 
-The root scripts `npm run mobile`, `npm run mobile:web` and `npm run mobile:typecheck` are shortcuts. See [`mobile/README.md`](mobile/README.md) for the architecture and EAS build instructions.
+The root scripts `npm run mobile`, `npm run mobile:web` and `npm run mobile:typecheck` are shortcuts. See [`mobile/README.md`](mobile/README.md) for the architecture, optional Supabase setup and EAS build instructions.
+
+Mobile cloud sync uses the same `public.profiles` table and anon key as the web app, with the learner's session stored in AsyncStorage. To enable it, copy `mobile/.env.example` to `mobile/.env.local` and add the public Supabase URL and anon key. Without those values the app stays fully offline.
 
 ## Supabase setup
 
@@ -128,7 +130,7 @@ Every language is a typed object (`src/lib/content/types.ts`) holding metadata, 
 - Audio quality depends on the voices installed on the visitor's device. Spanish, French, German, Italian, Portuguese, Japanese, Korean, Mandarin, Hindi, Arabic and English have broad voice coverage; Swahili is common, while Twi usually falls back and the app tells the learner so.
 - Progress is local-first. Cloud saves are debounced, and signing in merges local + remote snapshots (maximum XP, union of cards/favourites, latest streak).
 - No accounts, analytics or cookies are required to learn.
-- The native app stores progress in AsyncStorage under `lingua.mobile.progress.v1`; the web app uses `localStorage`. Account sync will merge the two snapshots when it arrives.
+- The native app stores progress in AsyncStorage under `lingua.mobile.progress.v1`; the web app uses `localStorage`. Signing in merges those snapshots with the same `mergeProgress` rule, so a learner can move between web, iPhone and Android.
 
 ## Scripts
 

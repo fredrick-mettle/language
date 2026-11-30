@@ -1,4 +1,5 @@
 import { Feather } from "@expo/vector-icons";
+import { useRouter } from "expo-router";
 import { useEffect, useState, type ReactNode } from "react";
 import { Alert, Platform, Pressable, Switch, TextInput, View } from "react-native";
 
@@ -66,6 +67,7 @@ function SettingsRow({
 
 export default function ProfileScreen() {
   const { palette, theme, setTheme } = useTheme();
+  const router = useRouter();
   const {
     progress,
     hydrated,
@@ -73,6 +75,11 @@ export default function ProfileScreen() {
     updateGoal,
     updateSettings,
     resetProgress,
+    user,
+    cloud,
+    authLoading,
+    syncState,
+    syncError,
   } = useProgress();
   const [name, setName] = useState(progress.name);
 
@@ -99,7 +106,7 @@ export default function ProfileScreen() {
     }
     Alert.alert(
       "Reset all progress?",
-      "This clears XP, streaks, lesson scores and saved phrases on this device. It cannot be undone.",
+      "This clears XP, streaks, lesson scores and saved phrases on this device and in your synced profile. It cannot be undone.",
       [
         { text: "Cancel", style: "cancel" },
         { text: "Reset", style: "destructive", onPress: resetProgress },
@@ -117,8 +124,53 @@ export default function ProfileScreen() {
       <PageHeader
         eyebrow="Your account"
         title="You"
-        subtitle="Progress, pace and preferences. Everything is stored on this device."
+        subtitle="Progress, pace and preferences. Local-first, with an optional private cloud backup."
       />
+
+      <Card style={{ marginBottom: 12 }}>
+        <View style={{ flexDirection: "row", alignItems: "center", gap: 11 }}>
+          <View
+            style={{
+              width: 38,
+              height: 38,
+              borderRadius: 13,
+              alignItems: "center",
+              justifyContent: "center",
+              backgroundColor: alpha(palette.listen, 0.12),
+            }}
+          >
+            <Feather
+              name={user ? "cloud" : cloud ? "log-in" : "hard-drive"}
+              size={16}
+              color={palette.listen}
+            />
+          </View>
+          <View style={{ flex: 1, minWidth: 0 }}>
+            <Txt variant="medium" style={{ fontFamily: font.semibold }} numberOfLines={1}>
+              {authLoading ? "Checking your account…" : user?.email ?? "Sync across devices"}
+            </Txt>
+            <Txt variant="small" color={syncState === "error" ? palette.bad : palette.faint} style={{ fontSize: 10.5 }}>
+              {authLoading
+                ? "One moment"
+                : user
+                  ? syncState === "syncing"
+                    ? "Syncing your latest progress…"
+                    : syncState === "error"
+                      ? syncError ?? "Cloud sync needs attention"
+                      : "Signed in · progress backed up"
+                  : cloud
+                    ? "Optional. Your local progress is already safe."
+                    : "Cloud sync is not configured in this build"}
+            </Txt>
+          </View>
+          <Button
+            title={user ? "Manage" : "Sign in"}
+            size="sm"
+            variant="secondary"
+            onPress={() => router.push("/account")}
+          />
+        </View>
+      </Card>
 
       <Card>
         <View style={{ flexDirection: "row", alignItems: "center", gap: 13 }}>
@@ -350,8 +402,8 @@ export default function ProfileScreen() {
           <Chip icon="wifi-off" label="Offline-first" />
         </View>
         <Txt variant="small" color={palette.muted} style={{ marginTop: 12, lineHeight: 19 }}>
-          Your lessons, streak and favourites live on this device. Account sync is coming in a
-          future update, built on the same Supabase backend as the web app.
+          Your lessons, streak and favourites live on this device. Sign in to back them up to
+          your private Supabase profile and keep the web app, iPhone and Android in step.
         </Txt>
         <Divider style={{ marginVertical: 12 }} />
         <Button

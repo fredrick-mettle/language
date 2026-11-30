@@ -96,6 +96,7 @@ function RootNavigator() {
         <Stack.Screen name="course/[code]" />
         <Stack.Screen name="lesson/[code]/[lessonId]" options={{ gestureEnabled: false }} />
         <Stack.Screen name="practice/session" />
+        <Stack.Screen name="account" options={{ presentation: "modal", animation: "slide_from_bottom" }} />
       </Stack>
     </ThemeProvider>
   );

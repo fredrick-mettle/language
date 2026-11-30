@@ -28,6 +28,7 @@ From the repo root: `npm run mobile`, `npm run mobile:web`, `npm run mobile:type
 - **Lesson player** with choose, listen, type and build exercises, hints, feedback, results, retry and XP.
 - **Native audio** through `expo-speech`; every device voice is used, with a slow mode and the same Twi fallback note as web.
 - **Progress and streaks** persisted with AsyncStorage, using the web's SM-2-style scheduler and achievements. No account required.
+- **Optional Supabase account sync** — email/password sign-in, a private profile row, and the same merge rule as the web app. Local progress always works; sync is additive.
 - **Practice** deck with due cards, new words and saved phrases; Again/Good/Easy ratings.
 - **Searchable phrasebook** across every course, with favourites and audio.
 - **Profile** with editable name, daily goal, dark/light theme, audio preferences, achievements and reset.
@@ -53,7 +54,7 @@ export { buildLessonExercises, isAnswerCorrect } from "../../src/lib/exercises";
 | Persistence | `localStorage` + Supabase | AsyncStorage (`lingua.mobile.progress.v1`) |
 | Routing | Next.js App Router | Expo Router |
 | Styles | Tailwind tokens | `mobile/src/theme.tsx`, same palette |
-| Auth/sync | Supabase browser client | not yet — Phase 2 |
+| Auth/sync | Supabase browser client | Supabase RN client + AsyncStorage session |
 
 The root `tsconfig.json` excludes `mobile`, so the Next.js typecheck/build stays independent.
 
@@ -67,10 +68,12 @@ mobile/
     course/[code].tsx        course detail, CEFR path, script, culture
     lesson/[code]/[lessonId] lesson player
     practice/session.tsx     flashcard review
+    account.tsx              sign in, sign up, sync status
   src/
     data.ts                  shared-core re-exports
+    supabase.ts              optional client + profile reads/writes
     theme.tsx                dark/light palette + persisted theme
-    progress-store.tsx       AsyncStorage progress provider
+    progress-store.tsx       AsyncStorage progress + auth/sync provider
     speech.ts                expo-speech helper
     ui.tsx                   buttons, cards, marks, progress bars, text
     components/course.tsx    course cards, continue hero, lesson rows
@@ -78,6 +81,25 @@ mobile/
   app.json                   bundle ids, icons, splash, web config
   eas.json                   preview + production build profiles
 ```
+
+## Accounts and cloud sync
+
+Cloud sync is optional and off by default. Copy the public Supabase settings into a local env file:
+
+```bash
+cp .env.example .env.local
+```
+
+```bash
+EXPO_PUBLIC_SUPABASE_URL=https://<project-ref>.supabase.co
+EXPO_PUBLIC_SUPABASE_ANON_KEY=<anon-or-publishable-key>
+```
+
+Restart the dev server after changing them. The anon/publishable key is designed to be public; row-level security on `public.profiles` protects each learner's row. The app creates no account unless the learner signs in, and the local snapshot remains authoritative offline.
+
+For EAS builds, provide the same variables in the build environment (EAS dashboard → Environment variables, or `eas env:create`). Without them the build still works fully offline and the account screen explains that sync is not configured.
+
+On first sign-in the app merges local and remote progress with `mergeProgress` (best score, union of cards/favourites, latest streak), then debounced saves follow every change.
 
 ## Builds
 
@@ -99,8 +121,8 @@ eas build --profile production --platform all
 
 ## Next phases
 
-1. **Account sync** — Supabase email/password, merge local + remote with `mergeProgress`, secure session storage.
-2. **Notifications** — a gentle daily reminder via `expo-notifications`, respecting the goal/streak.
+1. **Notifications** — a gentle daily reminder via `expo-notifications`, respecting the goal/streak.
+2. **Password reset** — deep-link handling back into `lingua://account`.
 3. **Device QA** — iOS + Android, small phones, RTL (Arabic), font scaling and offline mode.
 4. **Store assets** — screenshots, preview video, privacy policy URL, store copy.
 
